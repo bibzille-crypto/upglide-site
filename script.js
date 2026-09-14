@@ -60,7 +60,7 @@ if (contactForm && formStatus) {
   contactForm.addEventListener("submit", (event) => {
     event.preventDefault();
     formStatus.textContent =
-      "Merci. Votre demande est prête à être reliée à votre outil d’e-mail ou de CRM.";
+      "Merci. Votre demande de créneau est prête à être reliée à votre outil d’e-mail ou de prise de rendez-vous.";
     contactForm.reset();
   });
 }

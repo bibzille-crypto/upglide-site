@@ -1,0 +1,24 @@
+{
+  "index": {
+    "hero_titre": "Vous vendez, mais vous ne savez pas où passe l’argent ?",
+    "hero_sous_titre": "Votre e-commerce fait du chiffre.\nMaintenant, il doit faire du profit.",
+    "hero_texte": "Upglide aide les e-commerçants qui vendent déjà à comprendre pourquoi leur chiffre d’affaires ne se transforme pas suffisamment en marge, cash et profit.",
+    "hero_cta_principal": "Identifier mes leviers prioritaires",
+    "hero_cta_secondaire": "Découvrir la méthode MARC"
+  },
+  "a-propos": {
+    "hero_titre": "Derrière Upglide : une expertise terrain, pas une lecture théorique de vos chiffres.",
+    "intro": "Je m’appelle Caroline. Pendant 7 ans, j’ai co-géré des e-commerces...",
+    "cta": "Réserver un appel découverte"
+  },
+  "contact": {
+    "titre": "Parler de mon e-commerce",
+    "sous_titre": "Un premier échange pour voir si on peut travailler ensemble.",
+    "cta": "Réserver un appel gratuit"
+  },
+  "diagnostic": {
+    "hero_titre": "Diagnostic 360 — Comprendre pourquoi votre e-commerce ne dégage pas assez de profit.",
+    "sous_titre": "Un audit structuré de vos KPI, leviers et blocages.",
+    "cta": "Réserver le Diagnostic 360"
+  }
+}

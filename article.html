@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title id="page-title">Article — Upglide</title>
+    <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+    <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
   <meta name="description" id="page-desc" content="Article e-commerce — Upglide" />
   <link rel="canonical" id="page-canonical" href="https://upglide.fr/blog" />
   <meta property="og:type" content="article" />
@@ -593,11 +595,11 @@
 
     <nav class="main-nav" id="main-nav" aria-label="Navigation principale" data-menu>
       <a href="diagnostic.html">Diagnostic 360</a>
-      <a href="methode-marc.html">Méthode MARC</a>
+      <a href="methode-caroline.html">Méthode Caroline</a>
       <a href="ressources.html">Ressources</a>
       <a href="blog.html">Blog</a>
       <a href="a-propos.html">À propos</a>
-      <a class="nav-contact" href="contact.html">Parler de mon e-commerce</a>
+      <a class="nav-contact" href="#" onclick="Calendly.initPopupWidget({url:'https://calendly.com/contact-upglide/30min'});return false;">Parler de mon e-commerce</a>
     </nav>
   </div>
 </header>
@@ -713,7 +715,7 @@
     <div>
       <strong>Explorer</strong>
       <a href="diagnostic.html">Diagnostic 360</a>
-      <a href="methode-marc.html">Méthode MARC</a>
+      <a href="methode-caroline.html">Méthode Caroline</a>
       <a href="ressources.html">Ressources</a>
       <a href="blog.html">Blog</a>
     </div>
@@ -1019,7 +1021,7 @@ function loadSidebarArticles(currentSlug) {
     // Generate TOC from H2 + H3 headings
     var tocNav = document.getElementById('art-toc');
     var tocSection = document.getElementById('toc-section');
-    var tocHeadings = artContent.querySelectorAll('h2, h3');
+    var tocHeadings = artContent.querySelectorAll('h2');
     var filteredHeadings = Array.from(tocHeadings).filter(function(h) {
       return !/à retenir|en résumé|résumé|conclusion rapide/i.test(h.textContent);
     });
@@ -1029,7 +1031,7 @@ function loadSidebarArticles(currentSlug) {
         var id = h.id;
         var a = document.createElement('a');
         a.href = '#' + id;
-        a.className = 'toc-link' + (h.tagName === 'H3' ? ' toc-h3' : '');
+        a.className = 'toc-link';
         a.textContent = h.textContent;
         a.addEventListener('click', function(e) {
           e.preventDefault();

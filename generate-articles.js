@@ -361,7 +361,7 @@ function copyLink() {
   var tocNav  = document.getElementById('art-toc');
   var tocSect = document.getElementById('toc-section');
   if (!content || !tocNav) return;
-  var headings = Array.from(content.querySelectorAll('h2, h3')).filter(function(h) {
+  var headings = Array.from(content.querySelectorAll('h2')).filter(function(h) {
     return !/à retenir|en résumé|résumé|conclusion rapide/i.test(h.textContent);
   });
   if (!headings.length) return;
@@ -369,7 +369,7 @@ function copyLink() {
     if (!h.id) h.id = 'section-' + i;
     var a = document.createElement('a');
     a.href = '#' + h.id;
-    a.className = 'toc-link' + (h.tagName === 'H3' ? ' toc-h3' : '');
+    a.className = 'toc-link';
     a.textContent = h.textContent;
     a.addEventListener('click', function(e) {
       e.preventDefault();

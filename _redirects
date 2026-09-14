@@ -1,3 +1,7 @@
+/methode-marc.html   /methode-caroline.html   301
+/methode-marc        /methode-caroline.html   301
+/diagnostic.html     /accompagnement.html     301
+/diagnostic          /accompagnement.html     301
 /accompagnements.html   /audit-rentabilite-ecommerce   301
 /accompagnements        /audit-rentabilite-ecommerce   301
 /article.html           /blog/:slug                    302  Query=slug=:slug

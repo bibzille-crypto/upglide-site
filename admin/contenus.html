@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Suivi contenus — Upglide Admin</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, -apple-system, sans-serif; background: #0f1525; color: #1a1a2e; -webkit-font-smoothing: antialiased; }
+a { text-decoration: none; color: inherit; }
+
+/* ── SIDEBAR ── */
+.admin-shell { display: flex; min-height: 100vh; }
+.admin-sidebar {
+  width: 220px; background: #0f1525;
+  display: flex; flex-direction: column;
+  position: fixed; top: 0; left: 0; bottom: 0; z-index: 100;
+  border-right: 1px solid rgba(255,255,255,.05);
+}
+.sidebar-brand {
+  padding: 1.375rem 1.25rem 1.25rem;
+  font-family: Georgia, serif; font-size: 1.25rem; font-weight: 700; font-style: italic;
+  color: #fff; display: flex; align-items: center; gap: .625rem;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.sidebar-brand > span:first-of-type { color: #C9A052; font-style: normal; }
+.sidebar-badge {
+  font-size: .52rem; font-family: system-ui, sans-serif; font-style: normal;
+  font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  background: rgba(201,160,82,.18); color: #C9A052; border-radius: 4px; padding: .2rem .45rem;
+}
+.sidebar-nav { flex: 1; padding: .625rem 0; overflow-y: auto; }
+.sidebar-section {
+  font-size: .52rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+  color: rgba(255,255,255,.18); padding: .875rem 1.25rem .375rem;
+}
+.sidebar-link {
+  display: flex; align-items: center; gap: .625rem;
+  padding: .6rem 1.25rem; font-size: .8375rem; font-weight: 500;
+  color: rgba(255,255,255,.45); border-left: 2px solid transparent;
+  transition: all .18s; margin: .1rem 0;
+}
+.sidebar-link:hover { color: rgba(255,255,255,.9); background: rgba(255,255,255,.04); }
+.sidebar-link.active { color: #fff; border-left-color: #C9A052; background: rgba(201,160,82,.08); font-weight: 600; }
+.sidebar-link svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.75; flex-shrink: 0; opacity: .7; }
+.sidebar-link.active svg { opacity: 1; }
+.sidebar-footer {
+  padding: .625rem 0; border-top: 1px solid rgba(255,255,255,.06);
+}
+.sidebar-ext {
+  display: flex; align-items: center; gap: .625rem;
+  padding: .55rem 1.25rem; font-size: .8rem; color: rgba(255,255,255,.28);
+  transition: color .18s;
+}
+.sidebar-ext:hover { color: rgba(255,255,255,.65); }
+.sidebar-ext svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; flex-shrink: 0; }
+
+/* ── MAIN ── */
+.admin-main { margin-left: 220px; flex: 1; min-width: 0; background: #f2f3f6; min-height: 100vh; }
+
+/* ── TOPBAR ── */
+.main-topbar {
+  background: #fff; border-bottom: 1px solid rgba(0,0,0,.07);
+  padding: 1rem 2rem; display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 50;
+}
+.main-topbar h1 { font-size: 1rem; font-weight: 700; color: #1E2D5A; }
+.topbar-meta { font-size: .8125rem; color: #8090B0; }
+
+/* ── PAGE ── */
+.page { padding: 2.5rem 2rem 5rem; max-width: 1100px; }
+
+/* ── TABS ── */
+.tabs-bar {
+  display: flex; gap: 0; margin-bottom: 2rem;
+  background: #fff; border-radius: 10px; padding: 5px;
+  border: 1px solid rgba(0,0,0,.07); width: fit-content;
+}
+.tab-btn {
+  padding: .55rem 1.35rem; border-radius: 7px; border: none; cursor: pointer;
+  font-size: .875rem; font-weight: 600; background: transparent; color: #8090B0;
+  transition: all .18s;
+}
+.tab-btn.active { background: #1E2D5A; color: #fff; }
+.tab-btn:not(.active):hover { background: rgba(30,45,90,.06); color: #1E2D5A; }
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ── TOOLBAR ── */
+.toolbar {
+  display: flex; align-items: center; gap: .75rem; margin-bottom: 1.5rem; flex-wrap: wrap;
+}
+.btn-primary {
+  display: inline-flex; align-items: center; gap: .45rem;
+  background: #C9A052; color: #fff; border: none; border-radius: 8px;
+  padding: .6rem 1.15rem; font-size: .875rem; font-weight: 600; cursor: pointer;
+  transition: background .18s, transform .1s;
+}
+.btn-primary:hover { background: #b5893e; }
+.btn-primary:active { transform: scale(.97); }
+.btn-primary svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2.2; }
+
+.filter-pills { display: flex; gap: .4rem; flex-wrap: wrap; }
+.filter-pill {
+  padding: .38rem .85rem; border-radius: 20px; border: 1.5px solid #d0d5e0;
+  background: #fff; color: #8090B0; font-size: .8125rem; font-weight: 500; cursor: pointer;
+  transition: all .18s;
+}
+.filter-pill:hover { border-color: #C9A052; color: #C9A052; }
+.filter-pill.active { border-color: #1E2D5A; background: #1E2D5A; color: #fff; }
+
+/* ── THEME CARDS ── */
+.themes-list { display: flex; flex-direction: column; gap: 1.25rem; }
+
+.theme-card {
+  background: #fff; border-radius: 14px; border: 1px solid rgba(0,0,0,.07);
+  box-shadow: 0 1px 4px rgba(0,0,0,.05); overflow: hidden;
+}
+.theme-card-header {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1rem 1.25rem; border-bottom: 1px solid rgba(0,0,0,.06);
+  background: #fafbfd;
+}
+.theme-title-wrap { flex: 1; min-width: 0; }
+.theme-title {
+  font-size: 1rem; font-weight: 700; color: #1E2D5A;
+  border: none; background: transparent; width: 100%; outline: none;
+  font-family: inherit; cursor: text;
+  border-bottom: 1.5px dashed transparent; transition: border-color .18s;
+}
+.theme-title:hover, .theme-title:focus { border-bottom-color: #C9A052; }
+
+.theme-progress {
+  display: flex; align-items: center; gap: .6rem; margin-left: auto; flex-shrink: 0;
+}
+.progress-fraction { font-size: .8125rem; font-weight: 700; color: #8090B0; }
+.progress-fraction span { color: #1E2D5A; }
+.progress-bar-wrap {
+  width: 80px; height: 6px; background: #e8ebf2; border-radius: 99px; overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%; background: linear-gradient(90deg, #C9A052, #e0b86a); border-radius: 99px;
+  transition: width .3s ease;
+}
+.progress-bar-fill.all-done { background: linear-gradient(90deg, #15803d, #22c55e); }
+
+.btn-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; border-radius: 7px; border: none; cursor: pointer;
+  background: transparent; color: #8090B0; transition: all .18s; flex-shrink: 0;
+}
+.btn-icon:hover { background: rgba(0,0,0,.06); color: #1E2D5A; }
+.btn-icon.danger:hover { background: #fef2f2; color: #dc2626; }
+.btn-icon svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+.theme-card-body { padding: 1rem 1.25rem; }
+
+.content-items { display: flex; flex-direction: column; gap: .6rem; }
+
+.content-item {
+  display: flex; align-items: center; gap: .75rem;
+  padding: .65rem .9rem; border-radius: 9px;
+  background: #f7f8fb; border: 1px solid rgba(0,0,0,.05);
+  transition: background .15s;
+}
+.content-item:hover { background: #f0f2f8; }
+
+.content-type-icon {
+  display: flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; border-radius: 7px; flex-shrink: 0;
+  font-size: .7rem; font-weight: 700;
+}
+.content-type-icon.podcast { background: #EEF2FF; color: #4F46E5; }
+.content-type-icon.blog { background: #F0FDF4; color: #15803d; }
+.content-type-icon.linkedin { background: #EFF6FF; color: #1d4ed8; }
+.content-type-icon svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+.content-label {
+  font-size: .8375rem; font-weight: 600; color: #2d3a5a; flex: 1; min-width: 0;
+}
+
+.content-date {
+  font-size: .78rem; color: #8090B0; border: none; background: transparent;
+  font-family: inherit; width: 110px; outline: none; cursor: pointer;
+  border-bottom: 1px dashed transparent; transition: border-color .18s;
+}
+.content-date:hover, .content-date:focus { border-bottom-color: #C9A052; }
+
+.status-badge {
+  display: inline-flex; align-items: center; gap: .3rem;
+  padding: .28rem .7rem; border-radius: 20px; font-size: .78rem; font-weight: 600;
+  cursor: pointer; border: none; transition: all .18s; white-space: nowrap; flex-shrink: 0;
+}
+.status-badge.idee { background: #eef0f5; color: #8090B0; }
+.status-badge.en-cours { background: #FFF8ED; color: #C9A052; }
+.status-badge.publie { background: #ECFDF5; color: #15803d; }
+.status-badge:hover { opacity: .8; transform: scale(.97); }
+
+/* ── CONTENT ITEM URL ROW ── */
+.content-item { flex-direction: column; align-items: stretch; gap: .35rem; }
+.content-item-main {
+  display: flex; align-items: center; gap: .75rem;
+}
+.content-item-link {
+  display: flex; align-items: center; gap: .45rem;
+  padding-left: 38px; /* align with label */
+}
+.content-url-input {
+  flex: 1; font-size: .78rem; font-family: inherit; color: #5a6a8a;
+  border: none; background: transparent; outline: none;
+  border-bottom: 1px dashed transparent; transition: border-color .18s;
+  min-width: 0;
+}
+.content-url-input::placeholder { color: #b0bcd0; }
+.content-url-input:hover, .content-url-input:focus { border-bottom-color: #C9A052; }
+.content-url-open {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; border-radius: 5px; flex-shrink: 0;
+  background: #EEF2FF; color: #4F46E5; transition: all .15s;
+  text-decoration: none;
+}
+.content-url-open:hover { background: #4F46E5; color: #fff; }
+.content-url-open svg { width: 11px; height: 11px; stroke: currentColor; fill: none; stroke-width: 2.2; }
+
+.add-linkedin-btn {
+  display: inline-flex; align-items: center; gap: .4rem;
+  padding: .45rem .9rem; border-radius: 7px; border: 1.5px dashed #d0d5e0;
+  background: transparent; color: #8090B0; font-size: .8125rem; font-weight: 500;
+  cursor: pointer; margin-top: .35rem; transition: all .18s;
+}
+.add-linkedin-btn:hover { border-color: #C9A052; color: #C9A052; background: rgba(201,160,82,.04); }
+.add-linkedin-btn svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2.2; }
+
+/* ── IDEAS GRID ── */
+.ideas-search-wrap {
+  position: relative; flex: 1; max-width: 300px;
+}
+.ideas-search {
+  width: 100%; padding: .55rem .9rem .55rem 2.2rem;
+  border: 1.5px solid #d0d5e0; border-radius: 8px; font-size: .875rem;
+  font-family: inherit; outline: none; background: #fff; color: #1a1a2e;
+  transition: border-color .18s;
+}
+.ideas-search:focus { border-color: #1E2D5A; }
+.ideas-search-icon {
+  position: absolute; left: .65rem; top: 50%; transform: translateY(-50%);
+  width: 15px; height: 15px; stroke: #8090B0; fill: none; stroke-width: 2; pointer-events: none;
+}
+
+.ideas-grid {
+  columns: 3; column-gap: 1.1rem;
+}
+@media (max-width: 900px) { .ideas-grid { columns: 2; } }
+@media (max-width: 580px) { .ideas-grid { columns: 1; } }
+
+.idea-card {
+  break-inside: avoid; background: #fff; border-radius: 12px;
+  border: 1px solid rgba(0,0,0,.07); padding: 1.1rem 1.1rem 1rem;
+  margin-bottom: 1.1rem; position: relative;
+  box-shadow: 0 1px 4px rgba(0,0,0,.05); transition: box-shadow .18s;
+}
+.idea-card:hover { box-shadow: 0 4px 14px rgba(0,0,0,.09); }
+
+.idea-type-badge {
+  display: inline-flex; align-items: center; padding: .22rem .65rem;
+  border-radius: 20px; font-size: .73rem; font-weight: 700; letter-spacing: .02em;
+  margin-bottom: .7rem;
+}
+.idea-type-badge.idee-contenu { background: #EEF2FF; color: #4338CA; }
+.idea-type-badge.inspiration-externe { background: #F5F3FF; color: #7C3AED; }
+.idea-type-badge.vu-ailleurs { background: #FFF7ED; color: #C2410C; }
+.idea-type-badge.a-creuser { background: #F0FDFA; color: #0F766E; }
+
+.idea-card-title {
+  font-size: .9375rem; font-weight: 700; color: #1E2D5A; margin-bottom: .45rem; line-height: 1.35;
+}
+.idea-card-desc {
+  font-size: .8275rem; color: #5a6a8a; line-height: 1.6; margin-bottom: .75rem;
+  white-space: pre-wrap;
+}
+.idea-card-footer {
+  display: flex; align-items: center; justify-content: space-between; margin-top: auto;
+}
+.idea-card-date { font-size: .775rem; color: #a0adc0; }
+.idea-delete {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; border-radius: 6px; border: none; cursor: pointer;
+  background: transparent; color: #c0cada; transition: all .18s;
+}
+.idea-delete:hover { background: #fef2f2; color: #dc2626; }
+.idea-delete svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2.2; }
+
+/* ── MODAL ── */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(15,21,37,.55); z-index: 200;
+  display: none; align-items: center; justify-content: center; padding: 1rem;
+  backdrop-filter: blur(3px);
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: #fff; border-radius: 16px; padding: 2rem; width: 100%; max-width: 480px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.25); animation: modalIn .2s ease;
+}
+@keyframes modalIn {
+  from { transform: translateY(12px) scale(.97); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.modal h2 { font-size: 1.0625rem; font-weight: 700; color: #1E2D5A; margin-bottom: 1.25rem; }
+
+.form-group { margin-bottom: 1rem; }
+.form-label { display: block; font-size: .8125rem; font-weight: 600; color: #4a5670; margin-bottom: .4rem; }
+.form-input, .form-textarea, .form-select {
+  width: 100%; padding: .6rem .85rem; border: 1.5px solid #d0d5e0; border-radius: 8px;
+  font-size: .875rem; font-family: inherit; color: #1a1a2e; outline: none;
+  transition: border-color .18s; background: #fff;
+}
+.form-input:focus, .form-textarea:focus, .form-select:focus { border-color: #1E2D5A; }
+.form-textarea { resize: vertical; min-height: 90px; }
+.form-select { cursor: pointer; }
+
+.modal-actions { display: flex; gap: .75rem; justify-content: flex-end; margin-top: 1.5rem; }
+.btn-secondary {
+  padding: .6rem 1.15rem; border: 1.5px solid #d0d5e0; border-radius: 8px;
+  background: transparent; color: #5a6a8a; font-size: .875rem; font-weight: 600;
+  cursor: pointer; transition: all .18s;
+}
+.btn-secondary:hover { background: #f0f2f8; border-color: #c0cada; }
+
+/* ── EMPTY STATE ── */
+.empty-state {
+  text-align: center; padding: 4rem 2rem; color: #8090B0;
+}
+.empty-state svg { width: 48px; height: 48px; stroke: #c0cada; fill: none; stroke-width: 1.25; margin-bottom: 1rem; }
+.empty-state h3 { font-size: .9375rem; font-weight: 600; color: #5a6a8a; margin-bottom: .5rem; }
+.empty-state p { font-size: .8375rem; }
+</style>
+</head>
+<body>
+
+<div class="admin-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="admin-sidebar">
+    <a href="/admin/dashboard.html" class="sidebar-brand">
+      Upglide<span> ·</span><span class="sidebar-badge">Admin</span>
+    </a>
+    <nav class="sidebar-nav">
+      <div class="sidebar-section">Navigation</div>
+      <a href="/admin/dashboard.html" class="sidebar-link">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </a>
+      <a href="/admin/" class="sidebar-link">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        Articles (CMS)
+      </a>
+      <a href="/admin/stats.html" class="sidebar-link">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        Statistiques
+      </a>
+      <a href="/admin/import-word.html" class="sidebar-link">
+        <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        Importer Word
+      </a>
+      <a href="/admin/contenus.html" class="sidebar-link active">
+        <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        Suivi contenus
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="/" class="sidebar-ext" target="_blank">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        Voir le site
+      </a>
+      <a href="/blog" class="sidebar-ext" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Voir le blog
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="admin-main">
+    <div class="main-topbar">
+      <h1>Suivi des contenus</h1>
+      <span class="topbar-meta" id="topbar-meta">Chargement…</span>
+    </div>
+
+    <div class="page">
+
+      <!-- TABS -->
+      <div class="tabs-bar">
+        <button class="tab-btn active" data-tab="themes">Suivi des thèmes</button>
+        <button class="tab-btn" data-tab="ideas">Idées &amp; Inspirations</button>
+      </div>
+
+      <!-- TAB: THEMES -->
+      <div class="tab-panel active" id="tab-themes">
+        <div class="toolbar">
+          <button class="btn-primary" id="btn-add-theme">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Nouveau thème
+          </button>
+          <div class="filter-pills" id="theme-filters">
+            <button class="filter-pill active" data-filter="tous">Tous</button>
+            <button class="filter-pill" data-filter="en-cours">En cours</button>
+            <button class="filter-pill" data-filter="publie">Publié</button>
+          </div>
+        </div>
+        <div class="themes-list" id="themes-list"></div>
+      </div>
+
+      <!-- TAB: IDEAS -->
+      <div class="tab-panel" id="tab-ideas">
+        <div class="toolbar">
+          <button class="btn-primary" id="btn-add-idea">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Nouvelle idée
+          </button>
+          <div class="ideas-search-wrap">
+            <svg class="ideas-search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" class="ideas-search" id="ideas-search" placeholder="Rechercher…">
+          </div>
+          <div class="filter-pills" id="idea-filters">
+            <button class="filter-pill active" data-filter="tous">Tous</button>
+            <button class="filter-pill" data-filter="idee-contenu">Idée contenu</button>
+            <button class="filter-pill" data-filter="inspiration-externe">Inspiration externe</button>
+            <button class="filter-pill" data-filter="vu-ailleurs">Vu ailleurs</button>
+            <button class="filter-pill" data-filter="a-creuser">À creuser</button>
+          </div>
+        </div>
+        <div class="ideas-grid" id="ideas-grid"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Add theme -->
+<div class="modal-overlay" id="modal-theme">
+  <div class="modal">
+    <h2>Nouveau thème</h2>
+    <div class="form-group">
+      <label class="form-label" for="theme-name-input">Nom du thème</label>
+      <input type="text" class="form-input" id="theme-name-input" placeholder="Ex: Productivité, Personal branding…">
+    </div>
+    <div class="modal-actions">
+      <button class="btn-secondary" id="modal-theme-cancel">Annuler</button>
+      <button class="btn-primary" id="modal-theme-confirm">Créer le thème</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Add idea -->
+<div class="modal-overlay" id="modal-idea">
+  <div class="modal">
+    <h2>Nouvelle idée</h2>
+    <div class="form-group">
+      <label class="form-label" for="idea-title-input">Titre</label>
+      <input type="text" class="form-input" id="idea-title-input" placeholder="Ex: Idée de podcast sur le leadership…">
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="idea-desc-input">Description / Notes</label>
+      <textarea class="form-textarea" id="idea-desc-input" placeholder="Décris l'idée, ce qui t'a inspiré, des sources…"></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="idea-type-select">Type</label>
+      <select class="form-select" id="idea-type-select">
+        <option value="idee-contenu">Idée contenu</option>
+        <option value="inspiration-externe">Inspiration externe</option>
+        <option value="vu-ailleurs">Vu ailleurs</option>
+        <option value="a-creuser">À creuser</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-secondary" id="modal-idea-cancel">Annuler</button>
+      <button class="btn-primary" id="modal-idea-confirm">Ajouter</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   DATA LAYER
+   ============================================================ */
+const THEMES_KEY = 'upglide_themes';
+const IDEAS_KEY  = 'upglide_ideas';
+
+function loadThemes() {
+  try { return JSON.parse(localStorage.getItem(THEMES_KEY)) || []; }
+  catch(e) { return []; }
+}
+function saveThemes(data) {
+  localStorage.setItem(THEMES_KEY, JSON.stringify(data));
+}
+function loadIdeas() {
+  try { return JSON.parse(localStorage.getItem(IDEAS_KEY)) || []; }
+  catch(e) { return []; }
+}
+function saveIdeas(data) {
+  localStorage.setItem(IDEAS_KEY, JSON.stringify(data));
+}
+
+function uid() {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+}
+
+function makeTheme(name) {
+  return {
+    id: uid(),
+    name,
+    items: [
+      { id: uid(), type: 'podcast',  label: 'Podcast',       status: 'idee', date: '', url: '' },
+      { id: uid(), type: 'blog',     label: 'Article de blog', status: 'idee', date: '', url: '' },
+      { id: uid(), type: 'linkedin', label: 'LinkedIn 1',    status: 'idee', date: '', url: '' },
+    ]
+  };
+}
+
+function makeItem(index) {
+  return { id: uid(), type: 'linkedin', label: 'LinkedIn ' + index, status: 'idee', date: '', url: '' };
+}
+
+/* ============================================================
+   TABS
+   ============================================================ */
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+/* ============================================================
+   TOPBAR META
+   ============================================================ */
+function updateMeta() {
+  const themes = loadThemes();
+  const ideas  = loadIdeas();
+  const allItems = themes.flatMap(t => t.items);
+  const published = allItems.filter(i => i.status === 'publie').length;
+  document.getElementById('topbar-meta').textContent =
+    themes.length + ' thème' + (themes.length !== 1 ? 's' : '') +
+    ' · ' + published + ' publiés · ' +
+    ideas.length + ' idée' + (ideas.length !== 1 ? 's' : '');
+}
+
+/* ============================================================
+   ICONS
+   ============================================================ */
+const ICONS = {
+  podcast: `<svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>`,
+  blog:    `<svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`,
+  linkedin:`<svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>`,
+};
+
+const STATUS_LABELS = { idee: 'Idée', 'en-cours': 'En cours', publie: 'Publié' };
+const STATUS_CYCLE  = { idee: 'en-cours', 'en-cours': 'publie', publie: 'idee' };
+
+const TYPE_LABELS = {
+  'idee-contenu':       'Idée contenu',
+  'inspiration-externe':'Inspiration externe',
+  'vu-ailleurs':        'Vu ailleurs',
+  'a-creuser':          'À creuser',
+};
+
+/* ============================================================
+   THEMES RENDER
+   ============================================================ */
+let themeFilter = 'tous';
+
+function countPublished(theme) {
+  return theme.items.filter(i => i.status === 'publie').length;
+}
+function themeMatchesFilter(theme) {
+  if (themeFilter === 'tous') return true;
+  if (themeFilter === 'en-cours') return theme.items.some(i => i.status === 'en-cours');
+  if (themeFilter === 'publie') return theme.items.every(i => i.status === 'publie');
+  return true;
+}
+
+function renderThemes() {
+  const themes = loadThemes();
+  const list = document.getElementById('themes-list');
+  const visible = themes.filter(themeMatchesFilter);
+
+  if (visible.length === 0) {
+    list.innerHTML = `
+      <div class="empty-state">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 12h6M12 9v6"/></svg>
+        <h3>${themeFilter === 'tous' ? 'Aucun thème pour l\'instant' : 'Aucun thème pour ce filtre'}</h3>
+        <p>${themeFilter === 'tous' ? 'Crée ton premier thème avec le bouton ci-dessus.' : 'Essaie un autre filtre.'}</p>
+      </div>`;
+    updateMeta();
+    return;
+  }
+
+  list.innerHTML = visible.map(theme => renderThemeCard(theme)).join('');
+  attachThemeEvents();
+  updateMeta();
+}
+
+function renderThemeCard(theme) {
+  const pub = countPublished(theme);
+  const total = theme.items.length;
+  const pct = total ? Math.round((pub / total) * 100) : 0;
+  const allDone = pub === total && total > 0;
+
+  return `
+  <div class="theme-card" data-theme-id="${theme.id}">
+    <div class="theme-card-header">
+      <div class="theme-title-wrap">
+        <input class="theme-title" type="text" value="${escHtml(theme.name)}" data-theme-id="${theme.id}" title="Cliquer pour renommer">
+      </div>
+      <div class="theme-progress">
+        <span class="progress-fraction"><span>${pub}</span>/${total} publiés</span>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill${allDone ? ' all-done' : ''}" style="width:${pct}%"></div>
+        </div>
+      </div>
+      <button class="btn-icon danger" data-action="delete-theme" data-theme-id="${theme.id}" title="Supprimer ce thème">
+        <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+      </button>
+    </div>
+    <div class="theme-card-body">
+      <div class="content-items">
+        ${theme.items.map(item => renderContentItem(theme.id, item)).join('')}
+      </div>
+      <button class="add-linkedin-btn" data-action="add-linkedin" data-theme-id="${theme.id}">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Ajouter un post LinkedIn
+      </button>
+    </div>
+  </div>`;
+}
+
+function renderContentItem(themeId, item) {
+  const hasUrl = item.url && item.url.trim();
+  return `
+  <div class="content-item" data-item-id="${item.id}" data-theme-id="${themeId}">
+    <div class="content-item-main">
+      <div class="content-type-icon ${item.type}">${ICONS[item.type] || ICONS.linkedin}</div>
+      <span class="content-label">${escHtml(item.label)}</span>
+      <input type="date" class="content-date" value="${item.date || ''}" data-action="set-date"
+        data-theme-id="${themeId}" data-item-id="${item.id}" title="Date de publication">
+      <button class="status-badge ${item.status}" data-action="cycle-status"
+        data-theme-id="${themeId}" data-item-id="${item.id}" title="Cliquer pour changer le statut">
+        ${statusDot(item.status)} ${STATUS_LABELS[item.status]}
+      </button>
+      ${item.type === 'linkedin' ? `
+      <button class="btn-icon danger" data-action="remove-item" data-theme-id="${themeId}" data-item-id="${item.id}" title="Supprimer">
+        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>` : ''}
+    </div>
+    <div class="content-item-link">
+      <input type="url" class="content-url-input" placeholder="Coller un lien…"
+        value="${hasUrl ? escHtml(item.url) : ''}"
+        data-action="set-url" data-theme-id="${themeId}" data-item-id="${item.id}">
+      ${hasUrl ? `<a href="${escHtml(item.url)}" target="_blank" class="content-url-open" title="Ouvrir le lien">
+        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+      </a>` : ''}
+    </div>
+  </div>`;
+}
+
+function statusDot(status) {
+  const colors = { idee: '#8090B0', 'en-cours': '#C9A052', publie: '#15803d' };
+  return `<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${colors[status]};margin-right:2px"></span>`;
+}
+
+function attachThemeEvents() {
+  const list = document.getElementById('themes-list');
+
+  // Rename theme
+  list.querySelectorAll('.theme-title').forEach(input => {
+    input.addEventListener('change', e => {
+      const themes = loadThemes();
+      const t = themes.find(x => x.id === e.target.dataset.themeId);
+      if (t) { t.name = e.target.value.trim() || t.name; saveThemes(themes); renderThemes(); }
+    });
+  });
+
+  // Action buttons / status
+  list.addEventListener('click', e => {
+    const btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    const action = btn.dataset.action;
+    const themeId = btn.dataset.themeId;
+    const itemId  = btn.dataset.itemId;
+    const themes  = loadThemes();
+    const theme   = themes.find(t => t.id === themeId);
+
+    if (action === 'delete-theme') {
+      if (!confirm('Supprimer ce thème et tout son contenu ?')) return;
+      const idx = themes.findIndex(t => t.id === themeId);
+      if (idx !== -1) themes.splice(idx, 1);
+      saveThemes(themes); renderThemes(); return;
+    }
+    if (!theme) return;
+
+    if (action === 'cycle-status') {
+      const item = theme.items.find(i => i.id === itemId);
+      if (item) { item.status = STATUS_CYCLE[item.status]; saveThemes(themes); renderThemes(); }
+    }
+    if (action === 'remove-item') {
+      theme.items = theme.items.filter(i => i.id !== itemId);
+      saveThemes(themes); renderThemes();
+    }
+    if (action === 'add-linkedin') {
+      const liCount = theme.items.filter(i => i.type === 'linkedin').length;
+      theme.items.push(makeItem(liCount + 1));
+      saveThemes(themes); renderThemes();
+    }
+  });
+
+  // Date change
+  list.querySelectorAll('[data-action="set-date"]').forEach(input => {
+    input.addEventListener('change', e => {
+      const themes = loadThemes();
+      const theme  = themes.find(t => t.id === e.target.dataset.themeId);
+      if (!theme) return;
+      const item = theme.items.find(i => i.id === e.target.dataset.itemId);
+      if (item) { item.date = e.target.value; saveThemes(themes); updateMeta(); }
+    });
+  });
+
+  // URL change
+  list.querySelectorAll('[data-action="set-url"]').forEach(input => {
+    function saveUrl(e) {
+      const themes = loadThemes();
+      const theme  = themes.find(t => t.id === e.target.dataset.themeId);
+      if (!theme) return;
+      const item = theme.items.find(i => i.id === e.target.dataset.itemId);
+      if (item && item.url !== e.target.value) {
+        item.url = e.target.value.trim();
+        saveThemes(themes);
+        renderThemes();
+      }
+    }
+    input.addEventListener('blur', saveUrl);
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); saveUrl(e); } });
+  });
+}
+
+/* ============================================================
+   THEME FILTER
+   ============================================================ */
+document.querySelectorAll('#theme-filters .filter-pill').forEach(pill => {
+  pill.addEventListener('click', () => {
+    document.querySelectorAll('#theme-filters .filter-pill').forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+    themeFilter = pill.dataset.filter;
+    renderThemes();
+  });
+});
+
+/* ============================================================
+   ADD THEME MODAL
+   ============================================================ */
+const modalTheme = document.getElementById('modal-theme');
+document.getElementById('btn-add-theme').addEventListener('click', () => {
+  document.getElementById('theme-name-input').value = '';
+  modalTheme.classList.add('open');
+  setTimeout(() => document.getElementById('theme-name-input').focus(), 60);
+});
+document.getElementById('modal-theme-cancel').addEventListener('click', () => modalTheme.classList.remove('open'));
+modalTheme.addEventListener('click', e => { if (e.target === modalTheme) modalTheme.classList.remove('open'); });
+document.getElementById('modal-theme-confirm').addEventListener('click', () => {
+  const name = document.getElementById('theme-name-input').value.trim();
+  if (!name) { document.getElementById('theme-name-input').focus(); return; }
+  const themes = loadThemes();
+  themes.unshift(makeTheme(name));
+  saveThemes(themes);
+  modalTheme.classList.remove('open');
+  themeFilter = 'tous';
+  document.querySelectorAll('#theme-filters .filter-pill').forEach(p => p.classList.remove('active'));
+  document.querySelector('#theme-filters .filter-pill[data-filter="tous"]').classList.add('active');
+  renderThemes();
+});
+document.getElementById('theme-name-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') document.getElementById('modal-theme-confirm').click();
+});
+
+/* ============================================================
+   IDEAS RENDER
+   ============================================================ */
+let ideaFilter = 'tous';
+let ideaSearch = '';
+
+function renderIdeas() {
+  const ideas  = loadIdeas();
+  const grid   = document.getElementById('ideas-grid');
+  const search = ideaSearch.toLowerCase();
+
+  const filtered = ideas.filter(idea => {
+    const matchFilter = ideaFilter === 'tous' || idea.type === ideaFilter;
+    const matchSearch = !search ||
+      idea.title.toLowerCase().includes(search) ||
+      (idea.desc || '').toLowerCase().includes(search);
+    return matchFilter && matchSearch;
+  });
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `
+      <div class="empty-state" style="column-span:all">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <h3>${ideas.length === 0 ? 'Aucune idée pour l\'instant' : 'Aucun résultat'}</h3>
+        <p>${ideas.length === 0 ? 'Ajoute ta première idée !' : 'Essaie un autre filtre ou recherche.'}</p>
+      </div>`;
+    updateMeta();
+    return;
+  }
+
+  grid.innerHTML = filtered.map(idea => renderIdeaCard(idea)).join('');
+  grid.querySelectorAll('[data-action="delete-idea"]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const ideas2 = loadIdeas();
+      const idx = ideas2.findIndex(i => i.id === btn.dataset.ideaId);
+      if (idx !== -1) ideas2.splice(idx, 1);
+      saveIdeas(ideas2);
+      renderIdeas();
+    });
+  });
+  updateMeta();
+}
+
+function renderIdeaCard(idea) {
+  const d = idea.date ? new Date(idea.date).toLocaleDateString('fr-FR', { day:'numeric', month:'short', year:'numeric' }) : '';
+  return `
+  <div class="idea-card">
+    <div class="idea-type-badge ${idea.type}">${TYPE_LABELS[idea.type] || idea.type}</div>
+    <div class="idea-card-title">${escHtml(idea.title)}</div>
+    ${idea.desc ? `<div class="idea-card-desc">${escHtml(idea.desc)}</div>` : ''}
+    <div class="idea-card-footer">
+      <span class="idea-card-date">${d}</span>
+      <button class="idea-delete" data-action="delete-idea" data-idea-id="${idea.id}" title="Supprimer">
+        <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+      </button>
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   IDEA FILTERS + SEARCH
+   ============================================================ */
+document.querySelectorAll('#idea-filters .filter-pill').forEach(pill => {
+  pill.addEventListener('click', () => {
+    document.querySelectorAll('#idea-filters .filter-pill').forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+    ideaFilter = pill.dataset.filter;
+    renderIdeas();
+  });
+});
+document.getElementById('ideas-search').addEventListener('input', e => {
+  ideaSearch = e.target.value;
+  renderIdeas();
+});
+
+/* ============================================================
+   ADD IDEA MODAL
+   ============================================================ */
+const modalIdea = document.getElementById('modal-idea');
+document.getElementById('btn-add-idea').addEventListener('click', () => {
+  document.getElementById('idea-title-input').value = '';
+  document.getElementById('idea-desc-input').value = '';
+  document.getElementById('idea-type-select').value = 'idee-contenu';
+  modalIdea.classList.add('open');
+  setTimeout(() => document.getElementById('idea-title-input').focus(), 60);
+});
+document.getElementById('modal-idea-cancel').addEventListener('click', () => modalIdea.classList.remove('open'));
+modalIdea.addEventListener('click', e => { if (e.target === modalIdea) modalIdea.classList.remove('open'); });
+document.getElementById('modal-idea-confirm').addEventListener('click', () => {
+  const title = document.getElementById('idea-title-input').value.trim();
+  if (!title) { document.getElementById('idea-title-input').focus(); return; }
+  const desc  = document.getElementById('idea-desc-input').value.trim();
+  const type  = document.getElementById('idea-type-select').value;
+  const ideas = loadIdeas();
+  ideas.unshift({ id: uid(), title, desc, type, date: new Date().toISOString().split('T')[0] });
+  saveIdeas(ideas);
+  modalIdea.classList.remove('open');
+  ideaFilter = 'tous';
+  document.querySelectorAll('#idea-filters .filter-pill').forEach(p => p.classList.remove('active'));
+  document.querySelector('#idea-filters .filter-pill[data-filter="tous"]').classList.add('active');
+  renderIdeas();
+});
+document.getElementById('idea-title-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter') document.getElementById('idea-desc-input').focus();
+});
+
+/* ============================================================
+   UTILS
+   ============================================================ */
+function escHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+renderThemes();
+renderIdeas();
+</script>
+</body>
+</html>

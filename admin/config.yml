@@ -17,6 +17,41 @@ public_folder: "/images/uploads"
 
 collections:
 
+  # ── PAGES ─────────────────────────────────────────
+  - name: "pages"
+    label: "🖊️ Textes des pages"
+    label_singular: "Page"
+    files:
+
+      - label: "À propos"
+        name: "a-propos"
+        file: "data/pages/a-propos.json"
+        fields:
+          - { label: "Titre principal (H1)", name: "hero_titre", widget: "string" }
+          - label: "Paragraphes"
+            name: "paragraphes"
+            widget: "list"
+            field: { label: "Paragraphe", name: "texte", widget: "text" }
+          - { label: "Texte du bouton CTA", name: "cta_texte", widget: "string" }
+          - { label: "Lien du bouton CTA", name: "cta_lien", widget: "string" }
+
+      - label: "Contact"
+        name: "contact"
+        file: "data/pages/contact.json"
+        fields:
+          - { label: "Titre principal (H1)", name: "hero_titre", widget: "string" }
+          - { label: "Sous-titre", name: "sous_titre", widget: "string", required: false }
+          - { label: "Texte du bouton CTA", name: "cta_texte", widget: "string" }
+          - { label: "Lien du bouton CTA", name: "cta_lien", widget: "string" }
+
+      - label: "Diagnostic 360"
+        name: "diagnostic"
+        file: "data/pages/diagnostic.json"
+        fields:
+          - { label: "Titre principal (H1)", name: "hero_titre", widget: "string" }
+          - { label: "Texte du bouton CTA", name: "cta_texte", widget: "string" }
+          - { label: "Lien du bouton CTA", name: "cta_lien", widget: "string" }
+
   # ── BLOG ──────────────────────────────────────────
   - name: "blog"
     label: "📝 Articles de blog"

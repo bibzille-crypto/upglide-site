@@ -588,7 +588,7 @@ p {
 
 .metric-row {
   display: grid;
-  grid-template-columns: minmax(145px, 1.25fr) 1fr 28px;
+  grid-template-columns: minmax(145px, 1.15fr) minmax(74px, 1fr) minmax(70px, auto);
   align-items: center;
   gap: 12px;
   font-size: 0.74rem;
@@ -2759,18 +2759,236 @@ p {
   font-weight: 750;
 }
 
+.contact-hero {
+  background:
+    radial-gradient(circle at 88% 18%, rgba(221, 255, 82, 0.32), transparent 24%),
+    radial-gradient(circle at 3% 24%, rgba(95, 62, 232, 0.16), transparent 26%),
+    var(--cream);
+}
+
+.contact-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 0.62fr);
+  align-items: center;
+  gap: clamp(45px, 8vw, 110px);
+}
+
+.contact-hero h1 {
+  max-width: 850px;
+  margin: 0;
+  font-size: clamp(3.4rem, 7vw, 7.6rem);
+  letter-spacing: -0.075em;
+  line-height: 0.94;
+}
+
+.contact-hero-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.contact-hero-points span {
+  padding: 10px 14px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 850;
+}
+
+.booking-card {
+  padding: clamp(22px, 3vw, 32px);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid rgba(23, 22, 45, 0.08);
+  border-radius: 28px;
+  box-shadow: 0 28px 80px rgba(30, 22, 61, 0.15);
+}
+
+.booking-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.booking-card-header span {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--violet);
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.booking-card-header strong {
+  display: block;
+  font-size: 1.45rem;
+  letter-spacing: -0.04em;
+}
+
+.booking-card-header b {
+  padding: 8px 11px;
+  color: var(--ink);
+  background: var(--lime);
+  border-radius: 999px;
+  font-size: 0.78rem;
+}
+
+.booking-form {
+  display: grid;
+  gap: 14px;
+}
+
+.booking-form .field {
+  gap: 7px;
+}
+
+.booking-form .field input,
+.booking-form .field select {
+  min-height: 52px;
+  background: #fbfaf6;
+  border-radius: 16px;
+}
+
+.booking-submit {
+  width: 100%;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.booking-note {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.74rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.cost-benefit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-top: 58px;
+}
+
+.cost-benefit-grid article {
+  min-height: 430px;
+  padding: clamp(28px, 4vw, 42px);
+  border-radius: 24px;
+}
+
+.cost-card {
+  background: var(--cream);
+  border: 1px solid var(--line);
+}
+
+.benefit-card {
+  color: var(--white);
+  background: var(--ink);
+}
+
+.cost-benefit-grid span,
+.contact-flow span {
+  display: block;
+  color: var(--violet);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.benefit-card span {
+  color: var(--lime);
+}
+
+.cost-benefit-grid h3 {
+  max-width: 540px;
+  margin: 68px 0 0;
+  font-size: clamp(1.65rem, 2.6vw, 2.55rem);
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+}
+
+.cost-benefit-grid ul {
+  display: grid;
+  gap: 15px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cost-benefit-grid li {
+  position: relative;
+  padding-left: 25px;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.benefit-card li {
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.cost-benefit-grid li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: var(--violet);
+  font-weight: 900;
+}
+
+.benefit-card li::before {
+  color: var(--lime);
+}
+
+.contact-flow-section {
+  background: var(--cream);
+}
+
+.contact-flow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 56px;
+}
+
+.contact-flow article {
+  min-height: 275px;
+  padding: 28px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+}
+
+.contact-flow h3 {
+  margin: 76px 0 12px;
+  font-size: 1.55rem;
+  letter-spacing: -0.04em;
+}
+
+.contact-flow p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
 /* Scorecard */
 .scorecard-page {
   min-height: 100vh;
   padding: 145px 0 90px;
-  background:
-    radial-gradient(circle at 90% 10%, rgba(221, 255, 82, 0.28), transparent 22%),
-    radial-gradient(circle at 4% 28%, rgba(95, 62, 232, 0.12), transparent 26%),
-    var(--cream);
+  background: linear-gradient(180deg, var(--cream), #f7f3eb);
 }
 
 .scorecard-shell {
-  width: min(840px, calc(100% - 38px));
+  width: min(920px, calc(100% - 38px));
   margin-inline: auto;
 }
 
@@ -2780,7 +2998,8 @@ p {
 }
 
 .scorecard-intro h1 {
-  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-size: clamp(2.35rem, 4.8vw, 4.1rem);
+  letter-spacing: -0.035em;
 }
 
 .scorecard-intro p {
@@ -2791,10 +3010,10 @@ p {
 
 .quiz-card,
 .result-card {
-  padding: clamp(28px, 5vw, 48px);
+  padding: clamp(24px, 4vw, 42px);
   background: var(--paper);
   border: 1px solid var(--line);
-  border-radius: 26px;
+  border-radius: 22px;
   box-shadow: var(--shadow);
 }
 
@@ -2824,10 +3043,18 @@ p {
 }
 
 .quiz-card h2 {
-  margin: 15px 0 28px;
-  font-size: clamp(1.7rem, 4vw, 2.5rem);
-  letter-spacing: -0.045em;
-  line-height: 1.15;
+  margin: 13px 0 12px;
+  font-size: clamp(1.45rem, 3.1vw, 2.15rem);
+  letter-spacing: -0.03em;
+  line-height: 1.18;
+}
+
+.question-helper {
+  max-width: 720px;
+  margin: 0 0 26px;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1.65;
 }
 
 .answer-list {
@@ -2837,61 +3064,169 @@ p {
 
 .answer-button {
   width: 100%;
-  padding: 17px 19px;
+  min-height: 54px;
+  padding: 16px 18px;
   color: var(--ink);
   text-align: left;
   background: var(--cream);
-  border: 1px solid transparent;
+  border: 1px solid var(--line);
   border-radius: 13px;
   cursor: pointer;
-  transition: border 160ms ease, background 160ms ease, transform 160ms ease;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
 }
 
 .answer-button:hover,
 .answer-button:focus-visible {
   background: var(--violet-pale);
   border-color: var(--violet);
-  transform: translateX(3px);
   outline: none;
 }
 
-.result-card {
-  text-align: center;
-}
-
-.result-score {
-  width: 150px;
-  height: 150px;
-  display: grid;
-  place-content: center;
-  margin: 0 auto 25px;
+.answer-button.is-selected {
   color: var(--white);
   background: var(--violet);
-  border: 9px solid var(--violet-pale);
-  border-radius: 50%;
+  border-color: var(--violet);
 }
 
-.result-score strong {
-  display: block;
-  font-size: 3rem;
-  letter-spacing: -0.06em;
-  line-height: 1;
+.selection-count {
+  margin: 10px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  font-weight: 800;
 }
 
-.result-score span {
+.quiz-next {
+  justify-self: start;
+  margin-top: 8px;
+}
+
+.quiz-next:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+.text-answer {
+  width: 100%;
+  min-height: 138px;
+  padding: 17px 18px;
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.55;
+  resize: vertical;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  outline: none;
+}
+
+.text-answer:focus {
+  border-color: var(--violet);
+  box-shadow: 0 0 0 4px rgba(37, 37, 111, 0.08);
+}
+
+.result-card {
+  text-align: left;
+}
+
+.result-kicker {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin: 0 0 16px;
+  padding: 8px 12px;
+  color: var(--violet);
+  background: var(--violet-pale);
+  border: 1px solid rgba(37, 37, 111, 0.12);
+  border-radius: 999px;
   font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.result-kicker.is-confirmed {
+  color: var(--ink);
+  background: var(--lime);
+  border-color: transparent;
+}
+
+.result-kicker.is-verify {
+  color: var(--ink);
+  background: var(--cream);
 }
 
 .result-card h2 {
   margin: 0;
-  font-size: clamp(2rem, 4vw, 3rem);
-  letter-spacing: -0.045em;
+  max-width: 760px;
+  font-size: clamp(1.75rem, 3.2vw, 2.65rem);
+  letter-spacing: -0.035em;
+  line-height: 1.12;
 }
 
 .result-card > p {
-  max-width: 610px;
-  margin: 17px auto 0;
+  max-width: 760px;
+  margin: 17px 0 0;
   color: var(--ink-soft);
+}
+
+.diagnosis-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: 14px;
+  margin: 30px 0;
+}
+
+.diagnosis-panel {
+  min-width: 0;
+  padding: 21px;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.diagnosis-main {
+  color: var(--white);
+  background: var(--violet);
+  border-color: var(--violet);
+}
+
+.diagnosis-panel span {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--ink-soft);
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.diagnosis-main span {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.diagnosis-panel h3 {
+  margin: 0 0 13px;
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  letter-spacing: -0.02em;
+}
+
+.diagnosis-panel p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.diagnosis-main p {
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.diagnosis-panel ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 19px;
+  color: var(--ink-soft);
+  line-height: 1.55;
 }
 
 .priority-box {
@@ -2916,6 +3251,38 @@ p {
   gap: 10px;
   margin: 0;
   padding-left: 20px;
+}
+
+.priority-secondary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.priority-secondary article {
+  padding: 17px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.priority-secondary article span {
+  color: var(--violet);
+}
+
+.priority-secondary article strong {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-size: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.priority-secondary article p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+  line-height: 1.55;
 }
 
 .priority-main,
@@ -3681,6 +4048,7 @@ p {
   }
 
   .hero-grid,
+  .contact-hero-grid,
   .promo-card,
   .scorecard-band-inner,
   .diagnostic-intro,
@@ -3782,12 +4150,27 @@ p {
     position: static;
   }
 
+  .diagnosis-layout,
+  .priority-secondary {
+    grid-template-columns: 1fr;
+  }
+
   .footer-grid {
     grid-template-columns: 1.3fr 1fr 1fr;
   }
 
   .footer-cta {
     grid-column: 1 / -1;
+  }
+
+  .cost-benefit-grid,
+  .contact-flow {
+    grid-template-columns: 1fr;
+  }
+
+  .cost-benefit-grid article,
+  .contact-flow article {
+    min-height: auto;
   }
 
   .page-hero-grid {
@@ -3862,6 +4245,24 @@ p {
 
   .button {
     width: 100%;
+  }
+
+  .scorecard-page {
+    padding: 112px 0 64px;
+  }
+
+  .scorecard-shell {
+    width: min(100% - 28px, 920px);
+  }
+
+  .quiz-card,
+  .result-card {
+    padding: 22px;
+    border-radius: 18px;
+  }
+
+  .scorecard-page .button:hover {
+    transform: none;
   }
 
   .hero .text-link,
@@ -4057,6 +4458,28 @@ p {
 
   .page-hero {
     padding: 140px 0 75px;
+  }
+
+  .contact-hero h1 {
+    font-size: clamp(3.05rem, 15vw, 4.3rem);
+  }
+
+  .contact-hero-points {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .contact-hero-points span {
+    text-align: center;
+  }
+
+  .booking-card {
+    border-radius: 22px;
+  }
+
+  .cost-benefit-grid h3,
+  .contact-flow h3 {
+    margin-top: 38px;
   }
 
   .contact-form {

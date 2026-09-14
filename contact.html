@@ -5,19 +5,95 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Réservez un Débrief Rentabilité de 30 minutes pour lire votre scorecard, comprendre vos leviers prioritaires et voir si un Diagnostic 360 est pertinent."
+      content="Réservez un échange de cadrage e-commerce de 30 minutes avec Upglide pour clarifier vos priorités : marge, cash, acquisition, stock, conversion et réachat."
     />
     <meta name="robots" content="index,follow" />
     <link rel="canonical" href="https://upglide.fr/contact.html" />
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Upglide" />
-    <meta property="og:title" content="Débrief Rentabilité e-commerce | Upglide" />
-    <meta property="og:description" content="30 minutes pour lire votre scorecard, clarifier vos leviers prioritaires et déterminer la bonne prochaine étape." />
+    <meta property="og:title" content="Parler de mon e-commerce | Échange de cadrage Upglide" />
+    <meta
+      property="og:description"
+      content="Un formulaire simple pour demander un échange de cadrage de 30 minutes et comprendre quelle priorité peut améliorer vos décisions e-commerce."
+    />
     <meta property="og:url" content="https://upglide.fr/contact.html" />
     <meta name="twitter:card" content="summary_large_image" />
-    <title>Débrief Rentabilité e-commerce | Upglide</title>
-    <link rel="stylesheet" href="styles.css?v=13" />
+    <title>Parler de mon e-commerce | Échange de cadrage Upglide</title>
+    <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+    <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+    <link rel="stylesheet" href="styles.css?v=14" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Accueil",
+                "item": "https://upglide.fr/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Parler de mon e-commerce",
+                "item": "https://upglide.fr/contact.html"
+              }
+            ]
+          },
+          {
+            "@type": "ContactPage",
+            "@id": "https://upglide.fr/contact.html#page",
+            "url": "https://upglide.fr/contact.html",
+            "name": "Parler de mon e-commerce",
+            "description": "Page de demande d’échange de cadrage e-commerce avec Upglide.",
+            "mainEntity": {
+              "@type": "Service",
+              "name": "Échange de cadrage e-commerce",
+              "serviceType": "Appel de qualification rentabilité e-commerce",
+              "provider": {
+                "@type": "Organization",
+                "name": "Upglide",
+                "url": "https://upglide.fr/"
+              },
+              "description": "Échange de 30 minutes pour clarifier les priorités de rentabilité d'une boutique e-commerce et déterminer si un accompagnement Upglide est pertinent."
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "À quoi sert l’échange de cadrage e-commerce ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "L’échange de cadrage sert à comprendre votre situation, lire les signaux de votre diagnostic si vous l'avez faite, repérer les priorités probables et vérifier si une analyse plus approfondie est utile."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Que risque-t-on à repousser l'appel ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Repousser l'appel peut prolonger des décisions prises à l'intuition : budget d'acquisition mal arbitré, stock immobilisé, remises trop fréquentes, produits peu rentables ou priorités dispersées."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "L’échange de cadrage est-il un appel commercial ?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Non. L’échange de cadrage est un échange court pour clarifier la situation et la bonne prochaine étape. L’accompagnement Upglide est la prestation dédiée à l'analyse complète."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
     <script src="script.js" defer></script>
   </head>
   <body>
@@ -31,56 +107,187 @@
           <span class="sr-only">Ouvrir le menu</span><span></span><span></span>
         </button>
         <nav class="main-nav" id="main-nav" aria-label="Navigation principale" data-menu>
-          <a href="scorecard.html">Scorecard</a>
-          <a href="diagnostic.html">Diagnostic 360</a>
-          <a href="methode-marc.html">Méthode MARC</a>
-          <a href="blog.html">Blog</a>
+          <a href="scorecard.html">Diagnostic gratuit</a>
+          <a href="accompagnement.html">Accompagnement</a>
+          <a href="methode-caroline.html">Méthode Caroline</a>
+          <a href="ressources.html">Ressources</a>
           <a href="a-propos.html">À propos</a>
-          <a class="nav-contact" href="contact.html" aria-current="page">Parler de mon e-commerce</a>
+          <a class="nav-contact" href="#" onclick="Calendly.initPopupWidget({url:'https://calendly.com/contact-upglide/30min'});return false;">Parler de mon e-commerce</a>
         </nav>
       </div>
     </header>
 
     <main id="contenu">
-      <section class="page-hero">
-        <div class="shell page-hero-grid">
-          <div><p class="eyebrow eyebrow-light"><span></span> Débrief Rentabilité</p><h1>Comprenez ce que vos chiffres <span>essaient de vous dire.</span></h1></div>
-          <aside><strong>30 minutes utiles</strong><p>Un échange pour lire votre scorecard, clarifier vos leviers prioritaires et voir si un Diagnostic Rentabilité 360 est pertinent.</p></aside>
+      <section class="page-hero contact-hero">
+        <div class="shell contact-hero-grid">
+          <div>
+            <p class="eyebrow eyebrow-light"><span></span> Échange de cadrage · 30 minutes</p>
+            <h1>Parlons de votre e-commerce, simplement.</h1>
+            <p class="diagnostic-hero-lead">
+              Un échange court pour comprendre ce qui bloque peut-être votre marge, votre cash ou vos
+              décisions, puis voir si un accompagnement Upglide est réellement pertinent.
+            </p>
+            <div class="contact-hero-points" aria-label="Ce que permet l’appel">
+              <span>Priorité clarifiée</span>
+              <span>Pas d’appel commercial déguisé</span>
+              <span>Prochaine étape nette</span>
+            </div>
+          </div>
+          <aside class="booking-card" aria-label="Demander un échange de cadrage">
+            <div class="booking-card-header">
+              <div>
+                <span>Appel découverte</span>
+                <strong>Échange de cadrage</strong>
+              </div>
+              <b>30 min</b>
+            </div>
+            <form class="booking-form" data-contact-form>
+              <div class="field">
+                <label for="name">Votre prénom</label>
+                <input id="name" name="name" autocomplete="given-name" placeholder="Caroline" required />
+              </div>
+              <div class="field">
+                <label for="email">Votre e-mail</label>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="vous@marque.fr" required />
+              </div>
+              <div class="field">
+                <label for="site">Votre site e-commerce</label>
+                <input id="site" name="site" type="url" placeholder="https://" />
+              </div>
+              <div class="field">
+                <label for="moment">Moment souhaité</label>
+                <select id="moment" name="moment">
+                  <option>Cette semaine</option>
+                  <option>La semaine prochaine</option>
+                  <option>Je suis flexible</option>
+                </select>
+              </div>
+              <button class="button button-primary booking-submit" type="submit">Demander un créneau <span>→</span></button>
+              <p class="form-status" role="status" data-form-status></p>
+              <p class="booking-note">Réponse personnalisée · Pas de newsletter forcée · L’échange reste centré sur votre situation.</p>
+            </form>
+          </aside>
         </div>
       </section>
 
       <section class="page-section paper">
-        <div class="shell contact-grid">
-          <div>
-            <p class="eyebrow"><span></span> Votre situation</p>
-            <h2>Préparez votre Débrief Rentabilité.</h2>
-            <p>Quelques repères suffisent pour comprendre votre contexte : chiffre d’affaires, site, sujet principal et niveau de clarté actuel.</p>
-            <div class="contact-note">
-              <h3>Pas encore prêt à échanger ?</h3>
-              <p>Commencez par la scorecard gratuite. Elle vous donnera une première lecture en cinq minutes.</p>
-              <p><a class="text-link" href="scorecard.html">Faire ma scorecard →</a></p>
+        <div class="shell">
+          <div class="page-lead">
+            <div>
+              <p class="eyebrow"><span></span> Pourquoi prendre l’appel ?</p>
+              <h2>Le coût n’est pas toujours visible. Il se cache souvent dans les décisions répétées.</h2>
             </div>
-          </div>
-          <form class="contact-form" data-contact-form>
-            <div class="field"><label for="name">Prénom et nom</label><input id="name" name="name" autocomplete="name" required /></div>
-            <div class="field"><label for="email">E-mail professionnel</label><input id="email" name="email" type="email" autocomplete="email" required /></div>
-            <div class="field"><label for="site">Site e-commerce</label><input id="site" name="site" type="url" placeholder="https://" /></div>
-            <div class="field">
-              <label for="revenue">Chiffre d’affaires annuel</label>
-              <select id="revenue" name="revenue">
-                <option value="">Sélectionner</option><option>Moins de 300K€</option><option>300K€ à 500K€</option><option>500K€ à 1M€</option><option>1M€ à 2M€</option><option>2M€ à 5M€</option><option>Plus de 5M€</option>
-              </select>
-            </div>
-            <div class="field full"><label for="message">Quel est votre principal sujet aujourd’hui ?</label><textarea id="message" name="message" placeholder="Marge, cash, stock, acquisition, pilotage…"></textarea></div>
-            <div class="field full"><button class="button button-primary" type="submit">Demander mon Débrief Rentabilité <span>→</span></button></div>
-            <p class="form-status" role="status" data-form-status></p>
-            <p class="form-protection field full">
-              Le Débrief Rentabilité n’est pas un audit gratuit. Il sert à lire votre scorecard,
-              valider vos priorités et déterminer si une analyse approfondie est pertinente. Le
-              <a href="diagnostic.html">Diagnostic Rentabilité 360</a> reste l’étape dédiée à
-              l’analyse complète et au plan d’action.
+            <p>
+              Quand la rentabilité manque de clarté, le risque n’est pas seulement de “ne pas savoir”.
+              C’est de continuer à investir du temps, du budget et du stock dans les mauvais sujets.
             </p>
-          </form>
+          </div>
+          <div class="cost-benefit-grid">
+            <article class="cost-card">
+              <span>Sans appel</span>
+              <h3>Vous continuez peut-être à arbitrer avec une vision partielle.</h3>
+              <ul>
+                <li>augmenter un budget d’acquisition sans connaître la marge réelle ;</li>
+                <li>corriger la conversion alors que le problème vient du stock ou des retours ;</li>
+                <li>multiplier les remises pour vendre plus, sans voir l’impact sur le profit ;</li>
+                <li>repousser les décisions parce que les données ne racontent pas la même histoire.</li>
+              </ul>
+            </article>
+            <article class="benefit-card">
+              <span>Après l’appel</span>
+              <h3>Vous repartez avec une lecture plus simple de la prochaine décision.</h3>
+              <ul>
+                <li>le sujet prioritaire à clarifier : marge, cash, acquisition, stock ou réachat ;</li>
+                <li>les signaux faibles à surveiller avant d’investir davantage ;</li>
+                <li>une meilleure compréhension de ce que votre diagnostic révèle ;</li>
+                <li>une réponse honnête sur l’intérêt ou non de passer à l’accompagnement Upglide.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section contact-flow-section">
+        <div class="shell">
+          <div class="page-lead">
+            <div>
+              <p class="eyebrow"><span></span> Pendant les 30 minutes</p>
+              <h2>Un échange cadré, pas une réunion floue.</h2>
+            </div>
+            <p>
+              Le but est de comprendre rapidement si votre sujet vient d’un manque de ventes, d’un
+              problème de marge, d’un cash immobilisé ou d’une priorité mal classée.
+            </p>
+          </div>
+          <div class="contact-flow">
+            <article><span>01</span><h3>Votre contexte</h3><p>Activité, ordre de grandeur, canaux principaux et sujet qui vous préoccupe aujourd’hui.</p></article>
+            <article><span>02</span><h3>Vos signaux</h3><p>Lecture des symptômes : cash tendu, acquisition moins rentable, stock lourd, retours, conversion ou réachat.</p></article>
+            <article><span>03</span><h3>Votre suite</h3><p>Diagnostic, action immédiate, ou accompagnement Upglide si l’analyse mérite d’être approfondie.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section paper">
+        <div class="shell faq-grid">
+          <div class="faq-heading">
+            <p class="eyebrow"><span></span> Questions fréquentes</p>
+            <h2>Avant de réserver votre échange de cadrage.</h2>
+            <p>Les réponses utiles pour savoir si cet échange correspond à votre situation.</p>
+          </div>
+          <div class="faq-list">
+            <details>
+              <summary>À quoi sert l’échange de cadrage e-commerce ? <span>+</span></summary>
+              <p>
+                Il sert à comprendre votre contexte, lire les signaux de votre diagnostic si vous l’avez
+                faite, repérer les priorités probables et vérifier si une analyse plus approfondie est
+                utile.
+              </p>
+            </details>
+            <details>
+              <summary>Que risque-t-on à repousser l’appel ? <span>+</span></summary>
+              <p>
+                Le principal risque est de continuer à décider à l’intuition : budget d’acquisition mal
+                arbitré, stock immobilisé, remises trop fréquentes, produits peu rentables ou priorités
+                dispersées.
+              </p>
+            </details>
+            <details>
+              <summary>Dois-je avoir fait le diagnostic avant ? <span>+</span></summary>
+              <p>
+                C’est recommandé, car il donne une première carte de priorisation. Mais vous pouvez
+                aussi demander un créneau si vous avez déjà un sujet clair à discuter.
+              </p>
+            </details>
+            <details>
+              <summary>L’échange de cadrage est-il un appel commercial ? <span>+</span></summary>
+              <p>
+                Non. L’appel sert à cadrer votre situation et la bonne prochaine étape. L’accompagnement
+                Upglide est proposé uniquement si une analyse plus approfondie semble pertinente.
+              </p>
+            </details>
+            <details>
+              <summary>À qui s’adresse cet appel ? <span>+</span></summary>
+              <p>
+                Aux e-commerçants déjà actifs qui vendent, mais veulent comprendre pourquoi leur chiffre
+                d’affaires ne se transforme pas assez clairement en marge, cash et profit.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-cta diagnostic-final-cta">
+        <div class="shell">
+          <p class="eyebrow"><span></span> Première étape simple</p>
+          <h2>30 minutes peuvent suffire à arrêter de tourner autour du mauvais problème.</h2>
+          <p>
+            Demandez un créneau, ou commencez par le diagnostic si vous voulez d’abord obtenir une
+            première lecture de vos priorités.
+          </p>
+          <div class="page-cta-actions">
+            <a class="button button-dark" href="#contenu">Demander un créneau <span>↑</span></a>
+            <a class="text-link" href="scorecard.html">Faire le diagnostic gratuit <span aria-hidden="true">→</span></a>
+          </div>
         </div>
       </section>
     </main>
