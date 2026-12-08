@@ -1,0 +1,33 @@
+<!--meta
+{
+  "title": "Contact : réserver un diagnostic offert | Upglide",
+  "description": "Réservez un diagnostic de 30 minutes offert avec Upglide pour identifier ce qui dépend encore de vous et par où commencer pour sortir de l’opérationnel.",
+  "path": "/contact",
+  "breadcrumb": [["Contact", "/contact"]],
+  "jsonld": [{"@context": "https://schema.org", "@type": "ContactPage", "name": "Contact Upglide", "url": "https://upglide.fr/contact", "inLanguage": "fr-FR", "about": {"@id": "https://upglide.fr/#organisation"}}]
+}
+-->
+<section class="hero hero--page"><div class="wrap">
+{{breadcrumb}}
+<h1>Parlons de votre organisation, <em class="accent">30 minutes.</em></h1>
+<p class="lead">Où part votre temps, ce qui dépend encore de vous, et les premiers leviers pour vous décharger. En visio, sans engagement.</p>
+<div class="btn-row"><a class="btn btn--lg" href="https://calendly.com/contact-upglide/30min" data-calendly>Choisir mon créneau <span aria-hidden="true">→</span></a></div>
+</div></section>
+
+<section class="section"><div class="wrap split">
+<div class="reveal">
+<h2>Laissez-moi <em class="accent">un message.</em></h2>
+<p>Décrivez en quelques lignes votre situation : la taille de l’équipe, ce qui vous prend le plus de temps, ce que vous aimeriez déléguer. Je vous réponds personnellement.</p>
+<ul class="checks"><li>Réponse personnalisée, sans relance automatique</li><li>Aucune inscription à une newsletter sans votre accord</li><li>L’échange reste centré sur votre situation</li></ul>
+</div>
+<form class="form reveal" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-success="Merci, votre message est bien reçu. Je vous réponds rapidement.">
+<input type="hidden" name="form-name" value="contact">
+<p class="hp"><label>Ne pas remplir <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+<div><label for="name">Votre prénom</label><input id="name" name="name" type="text" autocomplete="given-name" required maxlength="80"></div>
+<div><label for="email">Votre e-mail</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="160"></div>
+<div><label for="entreprise">Entreprise et taille de l’équipe</label><input id="entreprise" name="entreprise" type="text" maxlength="160"></div>
+<div><label for="message">Ce qui vous prend le plus de temps aujourd’hui</label><textarea id="message" name="message" rows="5" maxlength="2000" required></textarea></div>
+<button class="btn btn--lg" type="submit">Envoyer <span aria-hidden="true">→</span></button>
+<p class="form-status" role="status" aria-live="polite"></p>
+</form>
+</div></section>

@@ -1,0 +1,319 @@
+<!--meta
+{
+  "title": "Calculateur Marge Unitaire Réelle E-commerce | Upglide",
+  "description": "Calculez précisément votre marge unitaire réelle par produit : TVA, frais logistiques, commissions de paiement, retours et charges indirectes. Outil gratuit pour e-commerçants.",
+  "path": "/calculateur-marge-unitaire",
+  "og_title": "Calculateur Marge Unitaire Réelle E-commerce | Upglide",
+  "og_description": "Calculez précisément votre marge unitaire réelle par produit : TVA, frais logistiques, commissions de paiement, retours et charges indirectes.",
+  "og_image": "https://upglide.fr/hero-dashboard.png",
+  "og_type": "website",
+  "jsonld": [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Calculateur Marge Unitaire Réelle",
+      "description": "Calculez précisément votre marge unitaire réelle par produit pour votre boutique e-commerce.",
+      "url": "https://upglide.fr/calculateur-marge-unitaire",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "provider": {
+        "@type": "Organization",
+        "name": "Upglide",
+        "url": "https://upglide.fr/"
+      }
+    }
+  ],
+  "kind": "tool",
+  "styles": [
+    "/assets/css/pages/calculateur-marge-unitaire.css"
+  ],
+  "scripts": [
+    "/assets/js/pages/calculateur-marge-unitaire.js"
+  ],
+  "inline_handlers": true,
+  "breadcrumb": [
+    [
+      "Ressources",
+      "/ressources"
+    ],
+    [
+      "Calculateur Marge Unitaire Réelle E-commerce",
+      "/calculateur-marge-unitaire"
+    ]
+  ]
+}
+-->
+<div class="tool-page">
+<div class="wrap">{{breadcrumb}}</div>
+
+
+
+<!-- HERO -->
+<div class="page-hero">
+<div class="wrap">
+<p class="page-eyebrow"><a href="/ressources" style="color:inherit;">Ressources</a> / Calculateur</p>
+<h1 class="page-h1">Marge unitaire réelle<br/>par <em>produit e-commerce.</em></h1>
+<p class="page-sub">Intégrez TVA, logistique, commissions de paiement, coûts indirects et retours pour connaître votre vraie marge — pas celle que vous croyez avoir.</p>
+</div>
+</div>
+<!-- CALCULATOR -->
+<div class="calc-main">
+<div class="wrap">
+
+<!-- MODE TOGGLE -->
+<div class="mode-tabs">
+<button class="mode-tab active" id="tab-simple" onclick="switchMode('simple')">Mode Simple</button>
+<button class="mode-tab" id="tab-avance" onclick="switchMode('avance')">Mode Avancé</button>
+</div>
+<!-- FORM CARD -->
+<div class="calc-card">
+<!-- SECTION 1 : PRODUIT -->
+<div class="calc-section">
+<div class="calc-section-header"><span class="section-num">SECTION 1</span> — PRODUIT</div>
+<div class="calc-grid">
+<div class="field-group span2">
+<label class="field-label" for="f_nom">Nom du produit <span class="opt">(Optionnel)</span></label>
+<div class="field-row">
+<input class="field-input" id="f_nom" placeholder="Ex. : T-shirt premium blanc" type="text"/>
+</div>
+</div>
+<div class="field-group">
+<label class="field-label" for="f_pvttc">Prix de vente TTC <span style="color:#DC2626;font-size:.75rem;margin-left:.25rem;">*</span></label>
+<div class="field-row">
+<input class="field-input" id="f_pvttc" min="0" placeholder="49,90" step="0.01" type="number"/>
+<span class="field-unit">€</span>
+</div>
+</div>
+<div class="field-group">
+<label class="field-label" for="f_tva">Taux de TVA <span style="color:#DC2626;font-size:.75rem;margin-left:.25rem;">*</span></label>
+<div class="field-row">
+<select class="field-input" id="f_tva" style="cursor:pointer;">
+<option value="0.20">20 %</option>
+<option value="0.10">10 %</option>
+<option value="0.055">5,5 %</option>
+<option value="0">0 %</option>
+</select>
+</div>
+</div>
+<div class="field-group">
+<label class="field-label" for="f_achat">Coût d'achat HT <span style="color:#DC2626;font-size:.75rem;margin-left:.25rem;">*</span></label>
+<div class="field-row">
+<input class="field-input" id="f_achat" min="0" placeholder="18,00" step="0.01" type="number"/>
+<span class="field-unit">€</span>
+</div>
+<p class="field-hint">Prix fournisseur hors taxes, sans frais de transport</p>
+</div>
+</div>
+</div>
+<!-- SECTION 2 : FRAIS D'ACHAT -->
+<div class="calc-section">
+<div class="calc-section-header"><span class="section-num">SECTION 2</span> — FRAIS D'ACHAT</div>
+<p class="field-hint" style="margin-bottom:1rem;">Coûts engagés lors de l'achat du produit (transport fournisseur, douanes…). Les % sont calculés sur le coût d'achat HT.</p>
+<div class="calc-grid" style="margin-bottom:1rem;">
+<div class="field-group">
+<label class="field-label" for="f_transport_fourn">Frais de transport fournisseur <span class="opt">(Optionnel)</span></label>
+<div class="field-row">
+<input class="field-input" id="f_transport_fourn" min="0" placeholder="3,50" step="0.01" type="number"/>
+<div class="unit-toggle" id="tog_f_transport_fourn">
+<button class="unit-btn active" data-unit="eur" onclick="setUnit('f_transport_fourn','eur')" type="button">€</button>
+<button class="unit-btn" data-unit="pct" onclick="setUnit('f_transport_fourn','pct')" type="button">%</button>
+</div>
+</div>
+<p class="field-hint" id="hint_f_transport_fourn">Montant en euros par unité</p>
+</div>
+</div>
+<!-- Advanced: autres frais d'achat dynamiques -->
+<div class="adv-only">
+<label class="field-label" style="margin-bottom:.5rem;display:block;">Autres frais d'achat <span class="opt">(Douanes, contrôle qualité…)</span></label>
+<div class="dynamic-rows" id="rows_frais_achat"></div>
+<button class="btn-add-row" onclick="addFraisAchatRow()" type="button">+ Ajouter un frais d'achat</button>
+</div>
+</div>
+<!-- SECTION 3 : FRAIS DE VENTE -->
+<div class="calc-section">
+<div class="calc-section-header"><span class="section-num">SECTION 3</span> — FRAIS DE VENTE</div>
+<p class="field-hint" style="margin-bottom:1rem;">Coûts engagés lors de la vente. Les % sont calculés sur le prix de vente TTC.</p>
+<div class="calc-grid" style="margin-bottom:1.25rem;">
+<div class="field-group">
+<label class="field-label" for="f_livraison_client">Livraison au client <span class="opt">(Optionnel)</span></label>
+<div class="field-row">
+<input class="field-input" id="f_livraison_client" min="0" placeholder="5,00" step="0.01" type="number"/>
+<div class="unit-toggle" id="tog_f_livraison_client">
+<button class="unit-btn active" data-unit="eur" onclick="setUnit('f_livraison_client','eur')" type="button">€</button>
+<button class="unit-btn" data-unit="pct" onclick="setUnit('f_livraison_client','pct')" type="button">%</button>
+</div>
+</div>
+<p class="field-hint" id="hint_f_livraison_client">Montant en euros par unité</p>
+</div>
+<div class="field-group">
+<label class="field-label" for="f_emballage">Emballage &amp; préparation <span class="opt">(Optionnel)</span></label>
+<div class="field-row">
+<input class="field-input" id="f_emballage" min="0" placeholder="1,00" step="0.01" type="number"/>
+<div class="unit-toggle" id="tog_f_emballage">
+<button class="unit-btn active" data-unit="eur" onclick="setUnit('f_emballage','eur')" type="button">€</button>
+<button class="unit-btn" data-unit="pct" onclick="setUnit('f_emballage','pct')" type="button">%</button>
+</div>
+</div>
+<p class="field-hint" id="hint_f_emballage">Montant en euros par unité</p>
+</div>
+</div>
+<!-- COMMISSION DE PAIEMENT — présente en mode simple ET avancé -->
+<div style="margin-bottom:1rem;">
+<label class="field-label" style="margin-bottom:.625rem;display:block;">Commission de paiement</label>
+<!-- Simple: rows sans colonne utilisation -->
+<div class="simple-only">
+<div class="dynamic-rows" id="rows_paiement_simple"></div>
+<button class="btn-add-row" onclick="addPaiementSimpleRow()" type="button">+ Ajouter un moyen de paiement</button>
+<p class="field-hint" style="margin-top:.5rem;">Stripe, PayPal, CB… — % du prix TTC.</p>
+</div>
+<!-- Advanced: rows avec colonne utilisation -->
+<div class="adv-only">
+<div class="dynamic-rows" id="rows_paiement_avance"></div>
+<button class="btn-add-row" onclick="addPaiementAvanceRow()" type="button">+ Ajouter un moyen de paiement</button>
+<p class="field-hint" style="margin-top:.5rem;">Laissez "% utilisation" vide pour une moyenne arithmétique entre les moyens renseignés.</p>
+</div>
+</div>
+<!-- Frais marketplace (avancé seulement) -->
+<div class="adv-only">
+<label class="field-label" style="margin-bottom:.5rem;display:block;">Frais marketplace <span class="opt">(Optionnel)</span></label>
+<div class="dynamic-rows" id="rows_marketplace"></div>
+<button class="btn-add-row" onclick="addMarketplaceRow()" type="button">+ Ajouter une marketplace</button>
+</div>
+</div>
+<!-- SECTION 4 : COÛTS INDIRECTS (avancé seulement) -->
+<div class="calc-section adv-only">
+<div class="calc-section-header"><span class="section-num">SECTION 4</span> — COÛTS INDIRECTS</div>
+<p class="field-hint" style="margin-bottom:1rem;">Charges indirectes imputées par commande. Les % sont calculés sur le prix de vente HT.</p>
+<div class="dynamic-rows" id="rows_indirects"></div>
+<button class="btn-add-row" onclick="addIndirectRow()" style="margin-top:.375rem;" type="button">+ Ajouter un coût indirect</button>
+</div>
+<!-- SECTION 5 : RETOURS -->
+<div class="calc-section">
+<div class="calc-section-header" id="section_retours_header"><span class="section-num">SECTION 4</span> — RETOURS</div>
+<div class="calc-grid">
+<div class="field-group">
+<label class="field-label" for="f_taux_retour">Taux de retour</label>
+<div class="field-row">
+<input class="field-input" id="f_taux_retour" max="100" min="0" placeholder="0" step="0.1" type="number"/>
+<span class="field-unit">%</span>
+</div>
+<p class="field-hint">Ex. : 8 si 8 retours pour 100 commandes</p>
+</div>
+<div class="field-group">
+<label class="field-label" for="f_cout_retour">Coût moyen par retour <span class="opt">(Optionnel)</span></label>
+<div class="field-row">
+<input class="field-input" id="f_cout_retour" min="0" placeholder="7,50" step="0.01" type="number"/>
+<span class="field-unit">€</span>
+</div>
+<p class="field-hint">Transport retour + gestion</p>
+</div>
+<div class="field-group adv-only">
+<label class="field-label" for="a_taux_perte">Taux de perte de valeur sur retours <span class="opt">(Optionnel)</span></label>
+<div class="field-row">
+<input class="field-input" id="a_taux_perte" max="100" min="0" placeholder="0" step="1" type="number"/>
+<span class="field-unit">%</span>
+</div>
+<p class="field-hint">% de la marge brute perdue sur les produits retournés</p>
+</div>
+</div>
+</div>
+<!-- CALCULATE -->
+<button class="btn-calc" onclick="calculate()">Calculer ma marge unitaire réelle →</button>
+</div>
+<!-- STICKY MOBILE BTN -->
+<button class="btn-calc-sticky" onclick="calculate()">Calculer →</button>
+<!-- RESULTS SECTION -->
+<div class="results-section" id="results-section">
+<!-- METRIC CARDS -->
+<div class="metrics-grid" id="metrics-grid">
+<div class="metric-card">
+<p class="metric-label">Prix HT</p>
+<p class="metric-value" id="m_pvht">—</p>
+<p class="metric-sublabel" id="m_tva_sublabel">dont TVA —</p>
+<p class="metric-pct" id="m_pvht_pct">— % du TTC</p>
+</div>
+<div class="metric-card">
+<p class="metric-label">Marge Brute HT</p>
+<p class="metric-value" id="m_brute">—</p>
+<p class="metric-pct" id="m_brute_pct">— % du TTC</p>
+</div>
+<div class="metric-card">
+<p class="metric-label">Marge commerciale</p>
+<p class="metric-value" id="m_commerciale">—</p>
+<p class="metric-pct" id="m_commerciale_pct">— % du TTC</p>
+</div>
+<div class="metric-card">
+<p class="metric-label">Marge nette avant retours</p>
+<p class="metric-value" id="m_nette">—</p>
+<p class="metric-pct" id="m_nette_pct">— % du TTC</p>
+</div>
+<div class="metric-card">
+<p class="metric-label">Impact retours</p>
+<p class="metric-value" id="m_impact_ret">—</p>
+<p class="metric-pct" id="m_impact_ret_pct">— % du TTC</p>
+</div>
+<div class="metric-card highlight-card">
+<p class="metric-label">Marge Unitaire Réelle</p>
+<p class="metric-value" id="m_reelle">—</p>
+<p class="metric-pct" id="m_reelle_pct">— % du prix TTC</p>
+</div>
+</div>
+<!-- BREAKDOWN TABLE -->
+<div class="breakdown-card">
+<p class="breakdown-card-title">Décomposition détaillée</p>
+<!-- TTC → HT -->
+<div class="bk-row"><span class="bk-name">Prix de vente TTC</span><div class="bk-amounts"><span class="bk-pct" id="bk_pvttc_pct"></span><span class="bk-val" id="bk_pvttc">—</span></div></div>
+<div class="bk-row bk-indent bk-neg"><span class="bk-name" id="bk_tva_name">− TVA (20%)</span><div class="bk-amounts"><span class="bk-pct" id="bk_tva_pct"></span><span class="bk-val" id="bk_tva">—</span></div></div>
+<div class="bk-row bk-subtotal"><span class="bk-name">= Prix de vente HT</span><div class="bk-amounts"><span class="bk-pct" id="bk_pvht_pct"></span><span class="bk-val" id="bk_pvht">—</span></div></div>
+<!-- Achat → Marge Brute -->
+<div class="bk-row bk-indent bk-neg"><span class="bk-name">− Coût d'achat HT</span><div class="bk-amounts"><span class="bk-pct" id="bk_achat_pct"></span><span class="bk-val" id="bk_achat">—</span></div></div>
+<div class="bk-row bk-indent bk-neg" id="bk_frais_achat_row"><span class="bk-name">− Frais d'achat</span><div class="bk-amounts"><span class="bk-pct" id="bk_frais_achat_pct"></span><span class="bk-val" id="bk_frais_achat">—</span></div></div>
+<div class="bk-row bk-subtotal"><span class="bk-name">= Marge Brute HT</span><div class="bk-amounts"><span class="bk-pct" id="bk_brute_pct"></span><span class="bk-val" id="bk_brute">—</span></div></div>
+<!-- Vente → Marge Commerciale -->
+<div class="bk-row bk-indent bk-neg" id="bk_livraison_row"><span class="bk-name">− Livraison client</span><div class="bk-amounts"><span class="bk-pct" id="bk_livraison_pct"></span><span class="bk-val" id="bk_livraison">—</span></div></div>
+<div class="bk-row bk-indent bk-neg" id="bk_emballage_row"><span class="bk-name">− Emballage &amp; préparation</span><div class="bk-amounts"><span class="bk-pct" id="bk_emballage_pct"></span><span class="bk-val" id="bk_emballage">—</span></div></div>
+<div class="bk-row bk-indent bk-neg"><span class="bk-name">− Commission paiement</span><div class="bk-amounts"><span class="bk-pct" id="bk_pmt_pct"></span><span class="bk-val" id="bk_pmt">—</span></div></div>
+<div class="bk-row bk-indent bk-neg" id="bk_marketplace_row" style="display:none;"><span class="bk-name">− Frais marketplace</span><div class="bk-amounts"><span class="bk-pct" id="bk_marketplace_pct"></span><span class="bk-val" id="bk_marketplace">—</span></div></div>
+<div class="bk-row bk-subtotal"><span class="bk-name">= Marge commerciale</span><div class="bk-amounts"><span class="bk-pct" id="bk_commerciale_pct"></span><span class="bk-val" id="bk_commerciale">—</span></div></div>
+<!-- Indirects → Marge nette (always shown) -->
+<div class="bk-row bk-indent bk-neg" id="bk_indirects_row" style="display:none;"><span class="bk-name">− Coûts indirects</span><div class="bk-amounts"><span class="bk-pct" id="bk_indirects_pct"></span><span class="bk-val" id="bk_indirects">—</span></div></div>
+<div class="bk-row bk-subtotal"><span class="bk-name">= Marge nette avant retours</span><div class="bk-amounts"><span class="bk-pct" id="bk_nette_pct"></span><span class="bk-val" id="bk_nette">—</span></div></div>
+<!-- Retours → Marge réelle -->
+<div class="bk-row bk-indent bk-neg"><span class="bk-name">− Impact retours</span><div class="bk-amounts"><span class="bk-pct" id="bk_ret_pct"></span><span class="bk-val" id="bk_ret">—</span></div></div>
+<div class="bk-row bk-total"><span class="bk-name">= MARGE UNITAIRE RÉELLE</span><div class="bk-amounts"><span class="bk-pct" id="bk_reelle_pct"></span><span class="bk-val" id="bk_reelle">—</span></div></div>
+</div>
+<!-- BAR CHART -->
+<div class="chart-card">
+<p class="chart-title">Répartition du prix TTC</p>
+<div class="chart-bar" id="chart-bar"></div>
+<div class="chart-legend" id="chart-legend"></div>
+</div>
+<!-- ACTIONS -->
+<div class="action-row">
+<button class="btn-action primary" onclick="window.print()">Imprimer / Exporter PDF</button>
+<button class="btn-action secondary" id="btn-save" onclick="toggleSave()">Enregistrer ce calcul</button>
+<button class="btn-action ghost" onclick="resetForm()">Nouvelle simulation</button>
+</div>
+<!-- SAVE INLINE -->
+<div class="save-inline" id="save-inline">
+<input id="save-email" placeholder="votre@email.com" type="email"/>
+<button class="btn-action primary" onclick="saveCalc()">Enregistrer</button>
+<span class="save-confirm" id="save-confirm">Calcul enregistré localement.</span>
+</div>
+<!-- DISCLAIMER -->
+<p class="disclaimer">Ces résultats sont basés sur les informations que vous avez fournies. Ils constituent une estimation et ne remplacent pas un audit comptable.</p>
+</div><!-- /results-section -->
+</div>
+</div>
+
+
+
+
+
+
+</div>

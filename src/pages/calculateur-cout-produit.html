@@ -1,0 +1,280 @@
+<!--meta
+{
+  "title": "Calculateur Coût Produit Réel — Impact Retours | Upglide",
+  "description": "Calculez le vrai coût unitaire de vos produits en intégrant l'impact réel des retours. Marge unitaire réelle, perte mensuelle estimée, simulation de réduction des retours.",
+  "path": "/calculateur-cout-produit",
+  "og_title": "Calculateur Coût Produit Réel — Impact Retours | Upglide",
+  "og_description": "Calculez le vrai coût unitaire de vos produits en intégrant l'impact réel des retours.",
+  "og_image": "https://upglide.fr/hero-dashboard.png",
+  "og_type": "website",
+  "jsonld": [],
+  "kind": "tool",
+  "styles": [
+    "/assets/css/pages/calculateur-cout-produit.css"
+  ],
+  "scripts": [
+    "/assets/js/pages/calculateur-cout-produit.js"
+  ],
+  "inline_handlers": true,
+  "breadcrumb": [
+    [
+      "Ressources",
+      "/ressources"
+    ],
+    [
+      "Calculateur Coût Produit Réel",
+      "/calculateur-cout-produit"
+    ]
+  ]
+}
+-->
+<div class="tool-page">
+<div class="wrap">{{breadcrumb}}</div>
+
+
+
+<!-- HERO -->
+<div class="page-hero">
+<div class="wrap">
+<p class="page-eyebrow"><a href="/ressources" style="color:inherit;">Ressources</a> / Calculateur</p>
+<h1 class="page-h1">Coût produit réel<br/>avec <em>impact retours.</em></h1>
+<p class="page-sub">Calculez votre vraie marge unitaire en intégrant le taux de retour — la variable que la plupart des e-commerçants sous-estiment ou ignorent complètement.</p>
+</div>
+</div>
+<!-- CALCULATOR -->
+<div class="calc-main">
+<div class="wrap">
+<div class="mode-tabs">
+<button class="mode-tab active" id="tab-simple" onclick="switchMode('simple')">Mode Simple</button>
+<button class="mode-tab" id="tab-precis" onclick="switchMode('precis')">Mode Précis</button>
+</div>
+<!-- ══ FORMULAIRE SIMPLE ══ -->
+<div class="calc-card" id="form-simple">
+<div class="calc-grid">
+<div class="field-group">
+<label class="field-label" for="s_prix">Prix de vente</label>
+<div class="field-row">
+<input class="field-input" id="s_prix" min="0" placeholder="49" step="0.01" type="number"/>
+<span class="field-unit">€</span>
+</div>
+<p class="field-hint">Le prix affiché sur votre boutique</p>
+</div>
+<div class="field-group">
+<label class="field-label" for="s_achat">Prix d'achat du produit</label>
+<div class="field-row">
+<input class="field-input" id="s_achat" min="0" placeholder="18" step="0.01" type="number"/>
+<span class="field-unit">€</span>
+</div>
+<p class="field-hint">Ce que vous payez à votre fournisseur</p>
+</div>
+<div class="field-group">
+<label class="field-label" for="s_livraison">Frais de livraison &amp; emballage</label>
+<div class="field-row">
+<input class="field-input" id="s_livraison" min="0" placeholder="6.70" step="0.01" type="number"/>
+<span class="field-unit">€</span>
+</div>
+<p class="field-hint">Coût moyen par commande (transport + boîte)</p>
+</div>
+<div class="field-group">
+<label class="field-label" for="s_paiement">Commission de paiement</label>
+<div class="field-row">
+<input class="field-input" id="s_paiement" max="20" min="0" placeholder="2" step="0.1" type="number"/>
+<span class="field-unit">%</span>
+</div>
+<p class="field-hint">Prélevé par Stripe, PayPal, etc. (environ 1,5 à 3%)</p>
+</div>
+<hr class="section-divider"/>
+<div class="section-label">Retours</div>
+<div class="field-group">
+<label class="field-label" for="s_taux">Sur 100 ventes, combien de retours ?</label>
+<div class="field-row">
+<input class="field-input" id="s_taux" max="100" min="0" placeholder="8" step="1" type="number"/>
+<span class="field-unit">retours</span>
+</div>
+<p class="field-hint">Exemple : entrez 8 si vous avez environ 8% de retours</p>
+</div>
+<div class="field-group">
+<label class="field-label" for="s_cout_retour">Combien coûte un retour ?</label>
+<div class="field-row">
+<input class="field-input" id="s_cout_retour" min="0" placeholder="7.50" step="0.01" type="number"/>
+<span class="field-unit">€</span>
+</div>
+<p class="field-hint">Frais retour + temps de gestion + perte sur le produit</p>
+</div>
+<hr class="section-divider"/>
+<div class="section-label">Optionnel</div>
+<div class="field-group">
+<label class="field-label" for="s_ventes_mois">Combien en vendez-vous par mois ?</label>
+<div class="field-row">
+<input class="field-input" id="s_ventes_mois" min="0" placeholder="300" step="1" type="number"/>
+<span class="field-unit">unités</span>
+</div>
+<p class="field-hint">Permet d'estimer la perte mensuelle due aux retours</p>
+</div>
+</div>
+<button class="btn-calc" onclick="calculate()">Calculer ma marge réelle →</button>
+</div>
+<!-- ══ FORMULAIRE PRÉCIS ══ -->
+<div class="calc-card" id="form-precis" style="display:none;">
+<div class="calc-grid">
+<div class="section-label">Prix &amp; coûts détaillés</div>
+<div class="field-group">
+<label class="field-label" for="p_prix">Prix de vente TTC</label>
+<div class="field-row">
+<input class="field-input" id="p_prix" min="0" placeholder="49" step="0.01" type="number"/>
+<span class="field-unit">€</span>
+</div>
+</div>
+<div class="field-group">
+<label class="field-label" for="p_cogs">Coût d'achat (COGS)</label>
+<div class="field-row">
+<input class="field-input" id="p_cogs" min="0" placeholder="18" step="0.01" type="number"/>
+<span class="field-unit">€</span>
+</div>
+</div>
+<div class="field-group">
+<label class="field-label" for="p_emb">Emballage &amp; préparation</label>
+<div class="field-row">
+<input class="field-input" id="p_emb" min="0" placeholder="1.80" step="0.01" type="number"/>
+<span class="field-unit">€</span>
+</div>
+</div>
+<div class="field-group">
+<label class="field-label" for="p_port">Frais de port sortants</label>
+<div class="field-row">
+<input class="field-input" id="p_port" min="0" placeholder="4.90" step="0.01" type="number"/>
+<span class="field-unit">€</span>
+</div>
+</div>
+<div class="field-group span2">
+<label class="field-label">Frais de paiement</label>
+<div class="field-row" style="flex-wrap:wrap;gap:.75rem;">
+<div class="field-row" style="gap:.375rem;">
+<input class="field-input-sm" id="p_pct" min="0" placeholder="1.5" step="0.01" type="number"/>
+<span class="field-unit">%</span>
+</div>
+<span style="color:var(--txt3);font-size:.875rem;">+</span>
+<div class="field-row" style="gap:.375rem;">
+<input class="field-input-sm" id="p_fixe" min="0" placeholder="0.25" step="0.01" type="number"/>
+<span class="field-unit">€</span>
+</div>
+</div>
+<p class="field-hint">Stripe Europe : 1,5% + 0,25€ ; international : 2,9% + 0,30€</p>
+</div>
+<hr class="section-divider"/>
+<div class="section-label">Retours — chiffres réels</div>
+<div class="field-group">
+<label class="field-label" for="p_ventes">Unités vendues sur la période</label>
+<div class="field-row">
+<input class="field-input" id="p_ventes" min="0" oninput="calcTauxPrecis()" placeholder="200" step="1" type="number"/>
+<span class="field-unit">unités</span>
+</div>
+</div>
+<div class="field-group">
+<label class="field-label" for="p_retours">Unités retournées</label>
+<div class="field-row">
+<input class="field-input" id="p_retours" min="0" oninput="calcTauxPrecis()" placeholder="16" step="1" type="number"/>
+<span class="field-unit">unités</span>
+</div>
+</div>
+<div class="field-group">
+<p class="field-label">Taux de retour calculé</p>
+<p id="taux-calcule-val" style="font-family:var(--ft);font-size:1.5rem;font-weight:600;color:var(--lion);margin-top:.25rem;">—</p>
+</div>
+<div class="field-group">
+<label class="field-label" for="p_cout_retour">Coût moyen d'un retour</label>
+<div class="field-row">
+<input class="field-input" id="p_cout_retour" min="0" placeholder="7.50" step="0.01" type="number"/>
+<span class="field-unit">€</span>
+</div>
+<p class="field-hint">Frais retour + restockage + dépréciation produit</p>
+</div>
+<hr class="section-divider"/>
+<div class="section-label">Optionnel</div>
+<div class="field-group">
+<label class="field-label" for="p_ventes_mois">Ventes / mois</label>
+<div class="field-row">
+<input class="field-input" id="p_ventes_mois" min="0" placeholder="300" step="1" type="number"/>
+<span class="field-unit">unités</span>
+</div>
+</div>
+</div>
+<button class="btn-calc" onclick="calculate()">Calculer ma marge réelle →</button>
+</div>
+<!-- RESULTS -->
+<div class="results-card" id="results-card">
+<p class="results-title">Résultats pour ce produit</p>
+<div class="results-grid">
+<div class="result-item">
+<p class="result-label">Coût réel (avec retours)</p>
+<p class="result-value highlight" id="res-cout-reel">—</p>
+<p class="result-sub" id="res-cout-sans">Sans retours : —</p>
+</div>
+<div class="result-item">
+<p class="result-label">Marge unitaire réelle</p>
+<p class="result-value" id="res-marge-eur">—</p>
+<p class="result-sub" id="res-marge-pct">— du prix de vente</p>
+</div>
+<div class="result-item">
+<p class="result-label">Impact retours / unité vendue</p>
+<p class="result-value neg" id="res-impact-retours">—</p>
+<p class="result-sub" id="res-taux-affiche">Taux de retour : —</p>
+</div>
+<div class="result-item" id="res-perte-bloc" style="display:none;">
+<p class="result-label">Perte mensuelle (retours)</p>
+<p class="result-value neg" id="res-perte-mois">—</p>
+<p class="result-sub">Sur <span id="res-nb-ventes-mois">—</span> ventes/mois</p>
+</div>
+</div>
+<div class="verdict-bar">
+<div class="verdict-dot" id="verdict-dot"></div>
+<div>
+<p class="verdict-text" id="verdict-text"></p>
+<p class="verdict-label" id="verdict-label"></p>
+</div>
+</div>
+<div class="breakdown">
+<p class="breakdown-title">Décomposition du coût réel</p>
+<div class="breakdown-row"><span class="breakdown-name">Prix d'achat produit</span><span class="breakdown-val" id="bd-cogs">—</span></div>
+<div class="breakdown-row" id="bd-emb-row"><span class="breakdown-name">Emballage &amp; préparation</span><span class="breakdown-val" id="bd-emb">—</span></div>
+<div class="breakdown-row"><span class="breakdown-name">Livraison</span><span class="breakdown-val" id="bd-port">—</span></div>
+<div class="breakdown-row"><span class="breakdown-name">Commission de paiement</span><span class="breakdown-val" id="bd-paiement">—</span></div>
+<div class="breakdown-row"><span class="breakdown-name">Impact retours</span><span class="breakdown-val" id="bd-retours">—</span></div>
+<div class="breakdown-row total"><span class="breakdown-name total">Coût total réel</span><span class="breakdown-val total" id="bd-total">—</span></div>
+</div>
+</div>
+<!-- SIMULATION -->
+<div class="simulation-card" id="simulation-card">
+<p class="sim-title">Et si vous réduisiez vos retours ?</p>
+<p class="sim-sub">Bougez le curseur pour voir l'impact immédiat sur votre marge.</p>
+<div class="sim-row">
+<span class="sim-label">Taux cible :</span>
+<input class="sim-slider" id="sim-slider" max="30" min="0" oninput="updateSimulation()" step="0.5" type="range" value="4"/>
+<span class="sim-val-display" id="sim-slider-val">4%</span>
+</div>
+<div class="sim-compare">
+<div class="sim-col before">
+<p class="sim-col-label">Situation actuelle</p>
+<p class="sim-col-marge" id="sim-before-marge">—</p>
+<p class="sim-col-sub" id="sim-before-label">—</p>
+</div>
+<div class="sim-col after">
+<p class="sim-col-label">Avec retours réduits</p>
+<p class="sim-col-marge after-val" id="sim-after-marge">—</p>
+<p class="sim-col-sub" id="sim-after-label">—</p>
+</div>
+</div>
+<div class="sim-gain">
+<p class="sim-gain-val" id="sim-gain-val">+0,00 €</p>
+<p class="sim-gain-label" id="sim-gain-label">de marge unitaire récupérée</p>
+</div>
+</div>
+</div>
+</div>
+
+
+
+
+
+
+</div>

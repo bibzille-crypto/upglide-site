@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta name="robots" content="{{robots}}">
+<link rel="canonical" href="{{canonical}}">
+<meta property="og:type" content="{{og_type}}">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Upglide">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:title" content="{{og_title}}">
+<meta property="og:description" content="{{og_description}}">
+<meta property="og:image" content="{{og_image}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{og_title}}">
+<meta name="twitter:description" content="{{og_description}}">
+<meta name="twitter:image" content="{{og_image}}">
+<meta name="theme-color" content="#1d4f86">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v={{version}}">
+{{styles}}
+<script src="/assets/js/flag.js"></script>
+{{jsonld}}
+</head>
+<body>
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+<div class="halo" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<header class="site-header">
+  <nav class="nav" data-nav aria-label="Navigation principale">
+    <a class="brand" href="/" aria-label="Upglide, accueil"><span class="brand-mark" aria-hidden="true">U</span>Upglide</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle><span class="sr-only">Menu</span><span></span><span></span></button>
+    <ul class="nav-links" id="menu">
+      {{nav}}
+    </ul>
+    <a class="btn btn--sm" href="/contact" data-calendly>Diagnostic offert <span aria-hidden="true">→</span></a>
+  </nav>
+</header>
+
+<main id="contenu">
+{{body}}
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">U</span>Upglide</a>
+        <p class="footer-pitch">Upglide aide les dirigeants d’entreprises en croissance à sortir de l’opérationnel et à construire une organisation qui ne repose plus uniquement sur eux.</p>
+        <a class="btn btn--sm" href="/contact" data-calendly>Réserver mon diagnostic offert <span aria-hidden="true">→</span></a>
+      </div>
+      <div>
+        <p class="footer-title">Accompagnement</p>
+        <ul>
+          <li><a href="/#probleme">Le problème</a></li>
+          <li><a href="/#methode">La méthode</a></li>
+          <li><a href="/#a-propos">Qui suis-je</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-title">Études de cas</p>
+        <ul>
+          <li><a href="/etudes-de-cas/sav-processus-ecommerce">SAV : d’un poste de pertes à un levier</a></li>
+          <li><a href="/etudes-de-cas/service-aux-entreprises-dirigeante-sollicitee">Service aux entreprises : libérer la dirigeante</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-title">Ressources</p>
+        <ul>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/podcast">Podcast</a></li>
+          <li><a href="/ressources">Toutes les ressources</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Upglide</span>
+      <span>Sortir de l’opérationnel, structurer, scaler.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/js/site.js?v={{version}}" defer></script>
+<script src="/assets/js/analytics.js" defer></script>
+{{scripts}}
+</body>
+</html>
