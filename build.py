@@ -202,8 +202,9 @@ def main():
         if p == "/":
             lines.append("/index.html  /  301!")
         else:
+            # pas de règle « {p}/ -> {p} » : Netlify ignore la barre finale
+            # dans les règles, elle redirigerait la page vers elle-même (boucle)
             lines.append(f"{p}.html  {p}  301!")
-            lines.append(f"{p}/  {p}  301!")
     open(os.path.join(DIST, "_redirects"), "w").write("\n".join(lines) + "\n")
 
     # _headers : sécurité + cache. CSP posée page par page (Netlify fusionne les valeurs en double).
